@@ -1,16 +1,24 @@
-/* ===== Theme (change these to restyle the whole site) ===== */
+/* BBH Bogle font: SIL Open Font License 1.1, see assets/fonts/OFL.txt */
+
+@font-face {
+  font-family: "BBH Bogle";
+  src: url("assets/fonts/BBHBogle-Regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
 :root {
-  --bg: #0e0a0b;             /* near-black, slightly warm */
+  --bg: #0e0a0b;
   --bg-raise: rgba(139, 30, 47, 0.10);
   --text: #ddd3d5;
   --heading: #f4eced;
   --muted: #94888b;
-  --maroon: #8b1e2f;         /* main maroon */
-  --accent: #d0465c;         /* brighter maroon for links & highlights */
+  --maroon: #8b1e2f;
+  --accent: #d0465c;
   --accent-soft: rgba(208, 70, 92, 0.14);
   --line: #2a1f21;
   --sans: Consolas, "Inconsolata", "Cascadia Mono", ui-monospace, monospace;
   --mono: Consolas, "Inconsolata", "Cascadia Mono", ui-monospace, monospace;
+  --display: "BBH Bogle", Consolas, "Inconsolata", sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,14 +35,12 @@ body {
 a { color: var(--heading); text-decoration: none; }
 strong { color: var(--heading); font-weight: 600; }
 
-/* ===== Mouse spotlight ===== */
 .spotlight {
   pointer-events: none;
   position: fixed; inset: 0; z-index: 0;
   background: radial-gradient(600px at var(--x, 30%) var(--y, 20%), rgba(139, 30, 47, 0.16), transparent 80%);
 }
 
-/* ===== Two-column layout ===== */
 .layout {
   position: relative; z-index: 1;
   max-width: 1200px; margin: 0 auto;
@@ -49,7 +55,6 @@ strong { color: var(--heading); font-weight: 600; }
 }
 .content { width: 54%; padding: 72px 0; }
 
-/* ===== Intro (left) ===== */
 .avatar {
   width: 104px; height: 104px; border-radius: 50%;
   object-fit: cover;
@@ -87,17 +92,15 @@ strong { color: var(--heading); font-weight: 600; }
 .socials svg { width: 22px; height: 22px; fill: var(--muted); transition: fill 0.2s, transform 0.2s; }
 .socials a:hover svg { fill: var(--accent); transform: translateY(-2px); }
 
-/* ===== Content (right) ===== */
 section { margin-bottom: 112px; scroll-margin-top: 96px; }
 .sticky-label {
   font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--heading); margin-bottom: 24px;
-  display: none; /* shown on mobile only */
+  display: none;
 }
 #about p { margin-bottom: 16px; color: var(--muted); }
 #about p strong { color: var(--heading); }
 
-/* Tool marquee */
 .marquee {
   margin-top: 32px; overflow: hidden;
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -113,7 +116,6 @@ section { margin-bottom: 112px; scroll-margin-top: 96px; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes scroll { to { transform: translateX(-50%); } }
 
-/* Rows (experience, certs, projects) */
 .rows { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .row {
   position: relative;
@@ -151,7 +153,6 @@ section { margin-bottom: 112px; scroll-margin-top: 96px; }
   background: var(--accent-soft); color: var(--accent);
 }
 
-/* Feature card (CTF) */
 .feature {
   border-radius: 12px; overflow: hidden;
   border: 1px solid var(--line);
@@ -181,7 +182,6 @@ section { margin-bottom: 112px; scroll-margin-top: 96px; }
 .ctf-cats li.done { color: var(--heading); }
 .ctf-cats li.done span { color: var(--accent); }
 
-/* Notes */
 .notes { list-style: none; }
 .notes li { border-bottom: 1px solid var(--line); }
 .notes li, .notes li > a { display: flex; align-items: center; gap: 20px; }
@@ -193,13 +193,11 @@ section { margin-bottom: 112px; scroll-margin-top: 96px; }
 .note-title { flex-grow: 1; color: var(--heading); }
 .note-tag { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
 
-/* Footer */
 .foot { font-size: 0.85rem; color: var(--muted); max-width: 440px; }
 .foot a { color: var(--text); font-weight: 500; }
 .foot a:hover { color: var(--accent); }
 .foot-clock { margin-top: 10px; font-family: var(--mono); font-size: 0.78rem; }
 
-/* ===== Mobile bar & full-screen menu (hidden on desktop) ===== */
 .mobile-bar, .overlay { display: none; }
 
 @media (max-width: 1023px) {
@@ -252,7 +250,6 @@ section { margin-bottom: 112px; scroll-margin-top: 96px; }
   html { scroll-behavior: auto; }
 }
 
-/* ===== Cover (magazine-style hero) ===== */
 .cover {
   position: relative; z-index: 2;
   height: 100vh; min-height: 560px; max-height: 1000px;
@@ -301,7 +298,6 @@ section { margin-bottom: 112px; scroll-margin-top: 96px; }
   .kicker { top: calc(76px + max(110px, 22vw) * 0.92); }
 }
 
-/* ===== Separator line between sections ===== */
 .content section + section {
   position: relative;
   padding-top: 72px;
@@ -318,7 +314,6 @@ section { margin-bottom: 112px; scroll-margin-top: 96px; }
   .content section { margin-bottom: 48px; }
 }
 
-/* ===== Spotify (left column) ===== */
 .spotify { margin-top: 22px; max-width: 340px; }
 .spotify-label {
   display: flex; align-items: center; gap: 8px;
@@ -341,7 +336,6 @@ section { margin-bottom: 112px; scroll-margin-top: 96px; }
 .spotify-card small { color: var(--muted); font-size: 0.8rem; }
 @media (prefers-reduced-motion: reduce) { .eq i { animation: none; height: 8px; } }
 
-/* ===== Spotify widget (left column) ===== */
 .spotify-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .spotify-head .spotify-label { margin-bottom: 0; }
 .track-tabs { display: flex; gap: 4px; }
@@ -355,7 +349,6 @@ section { margin-bottom: 112px; scroll-margin-top: 96px; }
 .track-tabs button[aria-selected="true"] { background: var(--maroon); border-color: var(--maroon); color: #fff; }
 .spotify-slot iframe { display: block; width: 100%; height: 80px; border: 0; border-radius: 12px; background: #181213; }
 
-/* ===== Post pages ===== */
 .post { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; padding: 72px 24px 96px; }
 .post-back { font-size: 0.85rem; color: var(--muted); }
 .post-back:hover { color: var(--accent); }
@@ -372,7 +365,6 @@ section { margin-bottom: 112px; scroll-margin-top: 96px; }
 .post a.inline { color: var(--accent); border-bottom: 1px solid rgba(208,70,92,0.4); }
 .post-sign { margin-top: 40px; color: var(--muted); }
 
-/* ===== Cover extras ===== */
 .cover-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; opacity: 0.045; pointer-events: none;
   mask-image: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent); }
@@ -416,7 +408,6 @@ section { margin-bottom: 112px; scroll-margin-top: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { .scroll-log, .float-tag { animation: none; } }
 
-/* ===== Sound toggle ===== */
 .sound-toggle {
   position: fixed; right: 20px; bottom: 20px; z-index: 30;
   width: 44px; height: 44px; border-radius: 50%;
@@ -432,10 +423,52 @@ section { margin-bottom: 112px; scroll-margin-top: 96px; }
 .sound-toggle[aria-pressed="true"] .ico-on { display: block; fill: #fff; }
 .sound-toggle[aria-pressed="true"] .ico-off { display: none; }
 
-/* Shorter laptop screens: tighten the left column so socials stay visible */
 @media (min-width: 1024px) and (max-height: 840px) {
   .intro { padding: 56px 0 28px; }
   .intro-name { font-size: 2.3rem; }
   .tagline { display: none; }
   .side-nav { margin-top: 22px; }
 }
+
+.wordmark, .intro-name, .intro h2, .intro-name + h2, .cover-title,
+.row-body h4, .feature-body h4, .sticky-label, .overlay-links a,
+.post h1, .post h2, .cover-side strong, .big-stat strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-synthesis: none;
+}
+.wordmark { letter-spacing: 0.08em; padding-left: 0.08em; }
+.cover-title { font-style: normal; }
+.intro-name { letter-spacing: -0.01em; }
+
+.intro-name { font-size: clamp(2.8rem, 5vw, 3.9rem); line-height: 1; }
+.intro h2, .intro-name + h2 { font-size: 1.45rem; letter-spacing: 0.02em; }
+.row-body h4 { font-size: 1.25rem; letter-spacing: 0.02em; line-height: 1.25; }
+.feature-body h4 { font-size: 1.6rem; letter-spacing: 0.02em; }
+.cover-side strong { font-size: clamp(1.1rem, 1.9vw, 1.6rem); letter-spacing: 0.02em; }
+.cover-title { font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: 0.01em; }
+.post h2 { font-size: 1.5rem; letter-spacing: 0.02em; }
+.sticky-label { font-size: 1rem; }
+.overlay-links a { font-size: 2.8rem; }
+@media (min-width: 1024px) and (max-height: 840px) {
+  .intro-name { font-size: 3rem; }
+}
+
+.progress { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 10px; max-width: 360px; }
+.progress .w-56 { width: 56.6%; }
+.progress span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--maroon), var(--accent)); }
+.progress-label { margin-top: 6px; font-size: 0.8rem !important; color: var(--accent) !important; }
+
+.tags li a { color: inherit; }
+.tags li:has(a):hover { background: var(--maroon); color: #fff; }
+.socials { gap: 16px; }
+
+.logo-icon {
+  display: block; width: 22px; height: 22px;
+  background: var(--muted);
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
+  transition: background 0.2s, transform 0.2s;
+}
+.ico-htb { -webkit-mask-image: url("assets/icon-htb.png"); mask-image: url("assets/icon-htb.png"); }
+.ico-picoctf { -webkit-mask-image: url("assets/icon-picoctf.png"); mask-image: url("assets/icon-picoctf.png"); }
+.socials a:hover .logo-icon { background: var(--accent); transform: translateY(-2px); }
