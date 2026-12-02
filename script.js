@@ -207,28 +207,25 @@ function bindTablist(tabs, panel, onSelect) {
   });
 }
 
-// Interactive Terminal Workflow Tabs
+// Interactive CTF Specialties Terminal Tabs (Forensics, Reversing, OSINT)
 const WORKFLOWS = {
-  web: [
-    "$ ffuf -u http://target/FUZZ -w common.txt -mc 200,301,403",
-    "/admin                  [Status: 403]",
-    "/api/v1/login           [Status: 200]",
-    "/backup                 [Status: 301]",
-    "# Web offensive stack: Burp Suite · sqlmap · ffuf · Gobuster"
-  ].join("\n"),
   forensics: [
-    "$ tshark -r capture.pcap -Y \"http.request.method == POST\" -T fields -e ip.src -e http.file_data",
-    "10.10.14.2   token=c2Vzc2lvbl9leGZpbA==",
-    "$ echo \"c2Vzc2lvbl9leGZpbA==\" | base64 -d",
-    "session_exfil",
-    "# Forensics stack: Wireshark · CyberChef · Ghidra · Splunk"
+    "$ tshark -r capture.pcap -Y http.request -T fields -e ip.src -e http.uri",
+    "10.10.14.2   /exfil?token=c2Vzc2lvbl9leGZpbA==",
+    "$ binwalk -e evidence.png && exiftool -a -u evidence.png",
+    "# Forensics: Wireshark · tshark · CyberChef · binwalk · ExifTool · Volatility"
   ].join("\n"),
-  network: [
-    "$ nmap -sC -sV -p 22,80,443 10.10.10.5",
-    "22/tcp   open  ssh    OpenSSH 9.6",
-    "80/tcp   open  http   nginx",
-    "443/tcp  open  https  nginx (TLS 1.3)",
-    "# Networking stack: Nmap · Netcat · Packet Tracer · Kali Linux"
+  reversing: [
+    "$ file crackme && checksec --file=crackme",
+    "crackme: ELF 64-bit LSB executable, x86-64, stripped",
+    "$ gdb -q ./crackme -ex \"info functions\" -ex \"disass main\"",
+    "# Reversing: Ghidra · GDB · radare2 · strings · objdump · Python"
+  ].join("\n"),
+  osint: [
+    "$ exiftool -GPSPosition -CreateDate photo.jpg",
+    "GPS Position : 14 deg 35' 22\" N, 120 deg 59' 03\" E",
+    "$ sherlock target_handle --timeout 5 && dig +short TXT target.org",
+    "# OSINT: ExifTool · Shodan · Sherlock · Maltego · Wayback · Google Dorks"
   ].join("\n")
 };
 

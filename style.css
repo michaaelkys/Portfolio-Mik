@@ -26,9 +26,9 @@
   --success-bg: #14241b;
   --success-border: #2a593f;
   --success-ink: #b9f0cf;
-  --sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", Consolas, ui-monospace, monospace;
-  --display: "BBH Bogle", "Geist", sans-serif;
+  --sans: "JetBrains Mono", Consolas, ui-monospace, monospace;
+  --mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+  --display: "BBH Bogle", "JetBrains Mono", sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-enter: 180ms;
@@ -63,8 +63,9 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 15.5px;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -906,7 +907,74 @@ img {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
-  margin-bottom: 24px;
+}
+
+/* =========================================================
+   WRITEUPS COMING SOON CARD
+   ========================================================= */
+.writeup-soon {
+  padding: 24px 26px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.writeup-soon-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(224, 83, 107, 0.28);
+  color: #f4a4b2;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.writeup-path {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.writeup-soon h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  color: var(--heading);
+  margin-top: 2px;
+}
+
+.writeup-soon p {
+  font-size: 0.9375rem;
+  color: var(--text);
+  max-width: 58ch;
+}
+
+.writeup-soon .tags {
+  margin-top: 6px;
 }
 
 .proof-card {
