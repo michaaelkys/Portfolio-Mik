@@ -2,35 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Michael Concepcion | Aspiring Cybersecurity Specialist</title>
-  <meta name="description" content="Portfolio of Michael Concepcion, BSIT student at Adamson University pursuing a career in cybersecurity.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Michael Concepcion: Cybersecurity Student &amp; CTF Competitor</title>
+  <meta name="description" content="BSIT sophomore at Adamson University focused on offensive security, web exploitation, forensics, and networking. 1st Runner-Up at Pre-DevFest CTF, 7 certifications, open to internships in Manila.">
+  <meta name="theme-color" content="#0e0a0b">
+
+  <meta property="og:title" content="Michael Concepcion: Cybersecurity Student &amp; CTF Competitor">
+  <meta property="og:description" content="BSIT student at Adamson University. 2nd place at Pre-DevFest CTF (14/14 flags), 32nd of 300+ at SANS Veterans Day CTF, and 7 Cisco and Certiport certifications.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/BBHBogle-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="spotlight" aria-hidden="true"></div>
+  <a class="skip-link" href="#about">Skip to content</a>
+  <div class="toast" id="status-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <button class="sound-toggle" aria-pressed="false" aria-label="Turn sound on" title="Sound: off">
+  <button type="button" class="sound-toggle" aria-pressed="false" aria-label="Turn ambient sound on" title="Ambient sound: off">
     <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7Z"/></svg>
     <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm-2.5-8.8v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg>
   </button>
 
   <div class="mobile-bar">
     <a href="#top" class="monogram-sm">michaaelkys<span class="accent-dot">_</span></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="overlay">Menu</button>
+    <div class="mobile-bar-actions">
+      <button type="button" class="btn btn--primary btn--sm" data-email-action>Email</button>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="overlay">Menu</button>
+    </div>
   </div>
-  <div class="overlay" id="overlay" aria-hidden="true">
-    <nav class="overlay-links">
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
+    <nav class="overlay-links" aria-label="Mobile navigation">
       <a href="#about">About</a>
+      <a href="#ctf-projects">CTF &amp; Proof</a>
       <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
       <a href="#certifications">Certifications</a>
-      <a href="#ctf-projects">CTF &amp; Projects</a>
+      <a href="#education">Education</a>
       <a href="#notes">Notes</a>
     </nav>
     <div class="overlay-foot">
@@ -39,119 +53,234 @@
     </div>
   </div>
 
-  <section class="cover" id="top">
-    <div class="cover-bg" aria-hidden="true"><pre class="scroll-log" id="scroll-log"></pre></div>
+  <section class="cover" id="top" aria-labelledby="hero-heading">
     <div class="grain" aria-hidden="true"></div>
 
-    <h1 class="wordmark" aria-label="Michael Concepcion">MIK</h1>
-    <p class="kicker">Aspiring Cybersecurity Specialist</p>
+    <div class="cover-inner">
+      <p class="wordmark enter-wordmark" aria-hidden="true">MIK</p>
 
-    <ul class="cover-side cover-left">
-      <li><span class="lbl">Focus</span><strong>Offensive security</strong><span>Web · Forensics · Networking</span></li>
-      <li><span class="lbl">Certs</span><strong>7 earned</strong><span>Cisco · Certiport</span></li>
-      <li><span class="lbl">Study</span><strong>BSIT</strong><span>Adamson University</span></li>
-    </ul>
-    <ul class="cover-side cover-right">
-      <li><span class="lbl">Status</span><strong>Open to internships</strong></li>
-      <li><span class="lbl">Now</span><strong>CCNA + Security+ prep</strong></li>
-      <li><span class="lbl">Local</span><strong>Manila, PH</strong><span data-clock-short></span></li>
-    </ul>
+      <div class="cover-stage">
+        <ul class="cover-side cover-left enter-fade" aria-label="Profile highlights">
+          <li><span class="lbl">Focus</span><strong>Offensive security</strong><span>Web · Forensics · Networking</span></li>
+          <li><span class="lbl">Certs</span><strong>7 earned</strong><span>Cisco · Certiport</span></li>
+          <li><span class="lbl">Study</span><strong>BSIT · Adamson</strong><span>Expected Aug 2028</span></li>
+        </ul>
 
-    <span class="float-tag t1">&gt;_ kali</span>
-    <span class="float-tag t2">◆ Hack The Box</span>
-    <span class="float-tag t3">⚑ picoCTF</span>
-    <span class="float-tag t4">⌁ Cisco</span>
-    <span class="float-tag t5">✦ Adamson University</span>
-    <span class="float-tag t6">⌕ Nmap</span>
-    <span class="float-tag t7">⇄ Burp Suite</span>
-    <span class="float-tag t8">⚙ Ghidra</span>
-    <span class="float-tag t9">✧ CyberChef</span>
-    <span class="float-tag t11">▣ VirtualBox</span>
-    <span class="float-tag t12">☕ Java</span>
+        <picture class="figure-wrap enter-figure">
+          <source srcset="assets/figure.webp" type="image/webp">
+          <img class="figure" src="assets/figure.png" alt="Portrait of Michael Concepcion" width="596" height="1200" fetchpriority="high" decoding="sync">
+        </picture>
 
-    <img class="figure" src="assets/figure.png" alt="Michael Concepcion">
-    <div class="cover-bottom">
-      <p class="cover-title">Break it to defend it.</p>
-      <p class="cover-sub">mict0gr4phy@kali:~$ whoami</p>
-      <a href="#about" class="cover-btn">VIEW MY WORK</a>
+        <ul class="cover-side cover-right enter-fade" aria-label="Availability and status">
+          <li><span class="lbl">Status</span><strong>Open to internships</strong><span>Cybersecurity &amp; IT</span></li>
+          <li><span class="lbl">Latest CTF</span><strong>2nd place overall</strong><span>14/14 flags · Pre-DevFest</span></li>
+          <li><span class="lbl">Local</span><strong>Manila, PH</strong><span data-clock-short></span></li>
+        </ul>
+      </div>
+
+      <div class="cover-bottom enter-rise">
+        <h1 class="cover-title" id="hero-heading">Offensive security student &amp; CTF competitor.</h1>
+        <p class="cover-sub">Michael Concepcion · BSIT sophomore at Adamson University · 7 certifications · 80 picoCTF solves</p>
+        <div class="btn-row btn-row--center">
+          <button type="button" class="btn btn--primary" data-email-action>Email for internship <span class="m-arrow" aria-hidden="true">→</span></button>
+          <a href="#ctf-projects" class="btn btn--secondary">See CTF results</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <div class="layout">
 
     <header class="intro">
-      <div>
-        <p class="intro-name">Michael Concepcion</p>
-        <h2>Aspiring Cybersecurity Specialist</h2>
-        <p class="terminal-line"><span class="user">mict0gr4phy@kali</span>:<span class="path">~</span><span class="prompt">$</span> <span id="typed"></span></p>
-        <p class="tagline">BSIT student building offensive and defensive security skills through hands-on labs, CTFs, and certifications.</p>
+      <div class="intro-top">
+        <a href="#top" class="intro-name">Michael Concepcion</a>
+        <p class="intro-role">Cybersecurity &amp; IT Intern Candidate</p>
+        <p class="terminal-line" aria-label="Terminal identity"><span class="user">mict0gr4phy@kali</span>:<span class="path">~</span><span class="prompt">$</span> <span>whoami --red-team</span></p>
+        <p class="tagline">BSIT student building offensive and defensive security skills through hands-on labs, CTFs, and industry certifications.</p>
+
+        <div class="intro-actions">
+          <button type="button" class="btn btn--primary btn--sm" data-email-action>Email for internship <span class="m-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="btn btn--secondary btn--sm" data-copy-email>Copy email</button>
+        </div>
 
         <nav class="side-nav" aria-label="Sections">
-          <a href="#about" class="active"><span class="line"></span>About</a>
-          <a href="#experience"><span class="line"></span>Experience</a>
-          <a href="#education"><span class="line"></span>Education</a>
-          <a href="#certifications"><span class="line"></span>Certifications</a>
-          <a href="#ctf-projects"><span class="line"></span>CTF &amp; Projects</a>
-          <a href="#notes"><span class="line"></span>Notes</a>
+          <a href="#about" class="active"><span class="line" aria-hidden="true"></span>About</a>
+          <a href="#ctf-projects"><span class="line" aria-hidden="true"></span>CTF &amp; Proof</a>
+          <a href="#experience"><span class="line" aria-hidden="true"></span>Experience</a>
+          <a href="#certifications"><span class="line" aria-hidden="true"></span>Certifications</a>
+          <a href="#education"><span class="line" aria-hidden="true"></span>Education</a>
+          <a href="#notes"><span class="line" aria-hidden="true"></span>Notes</a>
         </nav>
       </div>
 
-      <div class="spotify">
-        <div class="spotify-head">
-          <p class="spotify-label"><span class="eq"><i></i><i></i><i></i></span> On repeat</p>
-          <div class="track-tabs" role="tablist" aria-label="My top 3 songs">
-            <button role="tab" aria-selected="true" data-track="https://open.spotify.com/track/1j6kDJttn6wbVyMaM42Nxm">01</button>
-            <button role="tab" aria-selected="false" data-track="https://open.spotify.com/track/0UOG0zUn7t8m8QcxfzR7AH">02</button>
-            <button role="tab" aria-selected="false" data-track="https://open.spotify.com/track/0hpWmAB3L0OJ3VBeMkOQUu">03</button>
+      <div class="intro-bottom">
+        <div class="spotify">
+          <div class="spotify-head">
+            <p class="spotify-label"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> On repeat</p>
+            <div class="track-tabs" role="tablist" aria-label="Top 3 songs">
+              <button type="button" role="tab" id="track-tab-1" aria-selected="true" aria-controls="spotify-panel" tabindex="0" data-track="https://open.spotify.com/track/1j6kDJttn6wbVyMaM42Nxm">01</button>
+              <button type="button" role="tab" id="track-tab-2" aria-selected="false" aria-controls="spotify-panel" tabindex="-1" data-track="https://open.spotify.com/track/0UOG0zUn7t8m8QcxfzR7AH">02</button>
+              <button type="button" role="tab" id="track-tab-3" aria-selected="false" aria-controls="spotify-panel" tabindex="-1" data-track="https://open.spotify.com/track/0hpWmAB3L0OJ3VBeMkOQUu">03</button>
+            </div>
+          </div>
+          <div class="spotify-slot" id="spotify-panel" role="tabpanel" aria-labelledby="track-tab-1">
+            <iframe title="Spotify track player" loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              src="https://open.spotify.com/embed/track/1j6kDJttn6wbVyMaM42Nxm?utm_source=generator&amp;theme=0"></iframe>
           </div>
         </div>
-        <div class="spotify-slot">
-          <iframe title="Spotify player" loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            src="https://open.spotify.com/embed/track/1j6kDJttn6wbVyMaM42Nxm?utm_source=generator&amp;theme=0"></iframe>
-        </div>
-      </div>
 
-      <ul class="socials">
-        <li><a href="https://github.com/michaaelkys" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></a></li>
-        <li><a href="https://www.linkedin.com/in/michael-concepcion-8505ba379" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg></a></li>
-        <li><a href="https://www.tiktok.com/@0nsum_bs" target="_blank" rel="noopener" aria-label="TikTok">
-          <svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.3V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9l-1-.2Z"/></svg></a></li>
-        <li><a href="https://www.facebook.com/michaaelkys/" target="_blank" rel="noopener" aria-label="Facebook">
-          <svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg></a></li>
-        <li><a href="https://profile.hackthebox.com/profile/01a1555e-8d0d-7370-afc0-90f8a5e5411a" target="_blank" rel="noopener" aria-label="Hack The Box profile" title="Hack The Box">
-          <span class="logo-icon ico-htb" aria-hidden="true"></span></a></li>
-        <li><a href="https://learn.cylabacademy.org/users/Mictography" target="_blank" rel="noopener" aria-label="picoCTF profile" title="picoCTF">
-          <span class="logo-icon ico-picoctf" aria-hidden="true"></span></a></li>
-        <li><a href="#" id="email-link" aria-label="Email">
-          <svg viewBox="0 0 24 24"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm10 8.6L22 6.5V6H2v.5l10 6.1Zm0 2.3L2 8.8V18h20V8.8l-10 6.1Z"/></svg></a></li>
-      </ul>
+        <ul class="socials" aria-label="External profiles">
+          <li><a href="https://github.com/michaaelkys" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/michael-concepcion-8505ba379" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg></a></li>
+          <li><a href="https://profile.hackthebox.com/profile/01a1555e-8d0d-7370-afc0-90f8a5e5411a" target="_blank" rel="noopener" aria-label="Hack The Box profile" title="Hack The Box">
+            <img class="brand-icon" src="assets/icon-htb.png" alt="" width="20" height="20"></a></li>
+          <li><a href="https://learn.cylabacademy.org/users/Mictography" target="_blank" rel="noopener" aria-label="picoCTF profile" title="picoCTF">
+            <img class="brand-icon" src="assets/icon-picoctf.png" alt="" width="20" height="20"></a></li>
+          <li><a href="https://www.tiktok.com/@0nsum_bs" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.3V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9l-1-.2Z"/></svg></a></li>
+          <li><a href="https://www.facebook.com/michaaelkys/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg></a></li>
+          <li><button type="button" class="social-btn" data-email-action aria-label="Email Michael" title="Email Michael">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm10 8.6L22 6.5V6H2v.5l10 6.1Zm0 2.3L2 8.8V18h20V8.8l-10 6.1Z"/></svg></button></li>
+        </ul>
+      </div>
     </header>
 
     <main class="content">
 
-      <section id="about">
-        <h3 class="sticky-label">About</h3>
-        <p>Hi, I'm Michael, a sophomore <strong>BS Information Technology</strong> student at Adamson University. I love the security side of IT, especially the <strong>offensive</strong> side: figuring out how systems break so I can understand how to defend them.</p>
-        <p>I spent two years in the Cybersecurity specialization at Far Eastern University Institute of Technology, earned certifications through <strong>Cisco Networking Academy</strong>, Certiport, and Hack The Box Academy, picked up <strong>Python</strong> and <strong>Bash scripting</strong> along the way, and keep sharpening my skills through CTFs and Hack The Box.</p>
-        <p>Before that, I handled technical support and account security for a telecom account at Alorica, where I learned how social engineering looks from the other side of the phone. I'm now looking for a <strong>cybersecurity or IT internship</strong>.</p>
+      <section id="about" aria-labelledby="heading-about">
+        <h2 class="section-heading" id="heading-about">About</h2>
+        <div class="prose">
+          <p>I'm Michael, a sophomore <strong>BS Information Technology</strong> student at Adamson University focused on the <strong>offensive</strong> side of security: testing how systems break so I can understand how to defend them.</p>
+          <p>I completed two years in the Cybersecurity specialization at Far Eastern University Institute of Technology, earned certifications through <strong>Cisco Networking Academy</strong>, Certiport, and Hack The Box Academy, and build automation with <strong>Python</strong> and <strong>Bash</strong> while competing in CTFs.</p>
+          <p>Previously, I handled technical support and account security for a telecom account at Alorica, where I verified caller identities and escalated real social-engineering attempts. I'm currently looking for a <strong>cybersecurity or IT internship</strong>.</p>
+        </div>
 
-        <div class="marquee" aria-label="Tools I use">
-          <div class="marquee-track">
-            <span>Burp Suite</span><span>Nmap</span><span>Wireshark</span><span>sqlmap</span><span>Netcat</span><span>Gobuster</span><span>ffuf</span><span>John the Ripper</span><span>Hashcat</span><span>Ghidra</span><span>CyberChef</span><span>Splunk</span><span>Kali Linux</span><span>Python</span><span>Bash Scripting</span><span>VirtualBox</span><span>Packet Tracer</span><span>Hack The Box</span><span>Java</span><span>Git</span>
+        <div class="toolkit" aria-label="Security toolkit">
+          <div class="toolkit-col">
+            <h3>Offensive &amp; Web</h3>
+            <ul class="tags">
+              <li>Burp Suite</li>
+              <li>Nmap</li>
+              <li>sqlmap</li>
+              <li>ffuf</li>
+              <li>Gobuster</li>
+              <li>Netcat</li>
+              <li>John the Ripper</li>
+              <li>Hashcat</li>
+            </ul>
           </div>
+          <div class="toolkit-col">
+            <h3>Forensics &amp; Defense</h3>
+            <ul class="tags">
+              <li>Wireshark</li>
+              <li>Ghidra</li>
+              <li>CyberChef</li>
+              <li>Splunk</li>
+              <li>Packet Tracer</li>
+            </ul>
+          </div>
+          <div class="toolkit-col">
+            <h3>Systems &amp; Scripting</h3>
+            <ul class="tags">
+              <li>Kali Linux</li>
+              <li>Python</li>
+              <li>Bash Scripting</li>
+              <li>Java</li>
+              <li>VirtualBox</li>
+              <li>Git</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="term-card" aria-label="Command workflow examples">
+          <div class="term-head">
+            <span class="term-title">mict0gr4phy@kali:~/workflows</span>
+            <div class="term-tabs" role="tablist" aria-label="Workflow categories">
+              <button type="button" role="tab" id="term-tab-web" aria-selected="true" aria-controls="term-output" tabindex="0" data-term="web">Web</button>
+              <button type="button" role="tab" id="term-tab-forensics" aria-selected="false" aria-controls="term-output" tabindex="-1" data-term="forensics">Forensics</button>
+              <button type="button" role="tab" id="term-tab-network" aria-selected="false" aria-controls="term-output" tabindex="-1" data-term="network">Network</button>
+            </div>
+          </div>
+          <pre class="term-body" id="term-output" role="tabpanel" aria-labelledby="term-tab-web" tabindex="0"><code>$ ffuf -u http://target/FUZZ -w common.txt -mc 200,301,403
+/admin                  [Status: 403]
+/api/v1/login           [Status: 200]
+/backup                 [Status: 301]
+# Web offensive stack: Burp Suite · sqlmap · ffuf · Gobuster</code></pre>
         </div>
       </section>
 
-      <section id="experience">
-        <h3 class="sticky-label">Experience</h3>
+      <section id="ctf-projects" aria-labelledby="heading-ctf">
+        <h2 class="section-heading" id="heading-ctf">CTF &amp; Proof</h2>
+
+        <div class="proof-grid">
+          <article class="proof-card">
+            <a class="proof-link" href="certs/Unit7000%20CTF%20certification.pdf" target="_blank" rel="noopener">
+              <div class="proof-media proof-media--light">
+                <picture>
+                  <source srcset="assets/unit7000-ctf-certificate.webp" type="image/webp">
+                  <img src="certs/Unit7000_CTF_certificate.png" alt="UNIT7000 Pre-DevFest CTF Challenge certificate awarding 1st Runner-Up (2nd Place) to Mict0gr4phy" width="1200" height="868" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="proof-body">
+                <p class="proof-meta">Nov 2026 · UNIT7000 &times; GDG WMSU · Open certificate PDF</p>
+                <h3>Pre-DevFest CTF Challenge · 1st Runner-Up <span class="arrow" aria-hidden="true">↗</span></h3>
+                <p>Placed 2nd overall across Web, Crypto, Forensics, Reversing, OSINT, and Boot2Root, capturing all 14 flags for 2,670 points.</p>
+                <ul class="tags">
+                  <li>14/14 flags</li>
+                  <li>2,670 pts</li>
+                  <li>Boot2Root</li>
+                </ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="proof-card proof-card--static">
+            <div class="proof-media proof-media--dark">
+              <picture>
+                <source srcset="assets/sans-ctf-scoreboard.webp" type="image/webp">
+                <img src="assets/sans-ctf-scoreboard.jpg" alt="SANS Institute Veterans Day CTF 2026 scoreboard showing 32nd place, 31 of 45 challenges completed, 4,508 points, 5/5 Web Portal Offensive and 6/6 Forensics" width="799" height="225" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="proof-body">
+              <p class="proof-meta">Nov 2026 · Solo · Online</p>
+              <h3>SANS Institute Veterans Day CTF 2026</h3>
+              <p>Placed 32nd of 300+ players, solving 31 of 45 challenges for 4,508 points, including 5/5 in Web Portal Offensive and 6/6 in Forensics.</p>
+              <ul class="tags">
+                <li>Web Offensive 5/5</li>
+                <li>Forensics 6/6</li>
+                <li>32nd / 300+</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
         <ol class="rows">
           <li class="row">
-            <div class="row-date">Apr — Aug 2026</div>
+            <div class="row-date">Ongoing</div>
             <div class="row-body">
-              <h4>Customer Experience Agent · Alorica</h4>
+              <h3>CTF Practice · Hack The Box &amp; picoCTF</h3>
+              <p class="row-sub">Continuous offensive &amp; defensive lab work</p>
+              <p>80 picoCTF challenges solved (57 easy and 23 medium), alongside Hack The Box machines and Academy modules.</p>
+              <ul class="tags">
+                <li><a href="https://learn.cylabacademy.org/users/Mictography" target="_blank" rel="noopener">picoCTF profile ↗</a></li>
+                <li><a href="https://profile.hackthebox.com/profile/01a1555e-8d0d-7370-afc0-90f8a5e5411a" target="_blank" rel="noopener">Hack The Box profile ↗</a></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="experience" aria-labelledby="heading-experience">
+        <h2 class="section-heading" id="heading-experience">Experience</h2>
+        <ol class="rows">
+          <li class="row">
+            <div class="row-date">Apr – Aug 2026</div>
+            <div class="row-body">
+              <h3>Customer Experience Agent · Alorica</h3>
               <p class="row-sub">Telco Account · Quezon City</p>
               <ul class="bullets">
                 <li>Troubleshot internet, modem/router, Wi-Fi, and mobile data/SIM issues; escalated unresolved cases via tickets.</li>
@@ -166,35 +295,13 @@
         </ol>
       </section>
 
-      <section id="education">
-        <h3 class="sticky-label">Education</h3>
-        <ol class="rows">
-          <li class="row">
-            <div class="row-date">Present — 2028</div>
-            <div class="row-body">
-              <h4>BS Information Technology · Adamson University</h4>
-              <p class="row-sub">Manila · Expected graduation Aug 2028</p>
-              <p>Sophomore, focusing my own learning on security fundamentals, networking, and programming.</p>
-            </div>
-          </li>
-          <li class="row">
-            <div class="row-date">2024 — 2026</div>
-            <div class="row-body">
-              <h4>BSIT, Specialization in Cybersecurity · Far Eastern University Institute of Technology</h4>
-              <p class="row-sub">Manila</p>
-              <p>Completed two years in the Cybersecurity specialization before transferring to Adamson University.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section id="certifications">
-        <h3 class="sticky-label">Certifications</h3>
+      <section id="certifications" aria-labelledby="heading-certifications">
+        <h2 class="section-heading" id="heading-certifications">Certifications</h2>
         <ol class="rows">
           <li class="row">
             <div class="row-date">Nov 2026</div>
             <div class="row-body">
-              <h4><a href="certs/endpoint-security.pdf" target="_blank" rel="noopener">Endpoint Security <span class="arrow">↗</span></a></h4>
+              <h3><a href="certs/endpoint-security.pdf" target="_blank" rel="noopener">Endpoint Security <span class="arrow" aria-hidden="true">↗</span></a></h3>
               <p class="row-sub">Cisco Networking Academy</p>
               <p>Threat mitigation, malware analysis from packet captures, and evaluating endpoint security.</p>
             </div>
@@ -202,7 +309,7 @@
           <li class="row">
             <div class="row-date">Nov 2026</div>
             <div class="row-body">
-              <h4><a href="certs/networking-basics.pdf" target="_blank" rel="noopener">Networking Basics <span class="arrow">↗</span></a></h4>
+              <h3><a href="certs/networking-basics.pdf" target="_blank" rel="noopener">Networking Basics <span class="arrow" aria-hidden="true">↗</span></a></h3>
               <p class="row-sub">Cisco Networking Academy</p>
               <p>Core networking concepts: addressing, protocols, and how devices communicate.</p>
             </div>
@@ -210,7 +317,7 @@
           <li class="row">
             <div class="row-date">Nov 2026</div>
             <div class="row-body">
-              <h4><a href="certs/python-essentials-1.pdf" target="_blank" rel="noopener">Python Essentials 1 <span class="arrow">↗</span></a></h4>
+              <h3><a href="certs/python-essentials-1.pdf" target="_blank" rel="noopener">Python Essentials 1 <span class="arrow" aria-hidden="true">↗</span></a></h3>
               <p class="row-sub">Cisco Networking Academy</p>
               <p>Python programming fundamentals: data types, control flow, functions, and working with data.</p>
               <ul class="tags"><li>Python</li></ul>
@@ -219,7 +326,7 @@
           <li class="row">
             <div class="row-date">Apr 2026</div>
             <div class="row-body">
-              <h4><a href="certs/junior-cybersecurity-analyst.pdf" target="_blank" rel="noopener">Junior Cybersecurity Analyst Career Path <span class="arrow">↗</span></a></h4>
+              <h3><a href="certs/junior-cybersecurity-analyst.pdf" target="_blank" rel="noopener">Junior Cybersecurity Analyst Career Path <span class="arrow" aria-hidden="true">↗</span></a></h3>
               <p class="row-sub">Cisco Networking Academy</p>
               <p>Vulnerability and risk assessment, mitigating network and system threats, and incident response planning.</p>
             </div>
@@ -227,7 +334,7 @@
           <li class="row">
             <div class="row-date">Apr 2026</div>
             <div class="row-body">
-              <h4><a href="certs/intro-to-cybersecurity.pdf" target="_blank" rel="noopener">Introduction to Cybersecurity <span class="arrow">↗</span></a></h4>
+              <h3><a href="certs/intro-to-cybersecurity.pdf" target="_blank" rel="noopener">Introduction to Cybersecurity <span class="arrow" aria-hidden="true">↗</span></a></h3>
               <p class="row-sub">Cisco Networking Academy</p>
               <p>Foundations of cybersecurity: threats, attacks, and how to protect data and devices.</p>
             </div>
@@ -235,111 +342,90 @@
           <li class="row">
             <div class="row-date">Nov 2025</div>
             <div class="row-body">
-              <h4><a href="certs/it-specialist-java.pdf" target="_blank" rel="noopener">Information Technology Specialist: Java <span class="arrow">↗</span></a></h4>
+              <h3><a href="certs/it-specialist-java.pdf" target="_blank" rel="noopener">Information Technology Specialist: Java <span class="arrow" aria-hidden="true">↗</span></a></h3>
               <p class="row-sub">Certiport · Pearson</p>
               <p>Industry certification covering Java programming fundamentals.</p>
             </div>
           </li>
           <li class="row">
-            <div class="row-date">—</div>
+            <div class="row-date">Earned</div>
             <div class="row-body">
-              <h4>Network Defense</h4>
+              <h3>Network Defense</h3>
               <p class="row-sub">Cisco Networking Academy</p>
+              <p>Network monitoring, access control, firewall configuration, and traffic defense fundamentals.</p>
             </div>
           </li>
           <li class="row">
-            <div class="row-date">Aug 2025 — Oct 2026</div>
+            <div class="row-date">Aug 2025 – Oct 2026</div>
             <div class="row-body">
-              <h4>Hack The Box Academy Modules</h4>
+              <h3>Hack The Box Academy Modules</h3>
               <p class="row-sub">Hack The Box Academy</p>
               <p>Completed hands-on modules covering Linux and Windows fundamentals, networking, and setting up a pentesting environment.</p>
-              <ul class="tags"><li><a href="https://academy.hackthebox.com/achievement/1970850/49" target="_blank" rel="noopener">Windows Fundamentals ↗</a></li><li><a href="https://academy.hackthebox.com/achievement/1970850/18" target="_blank" rel="noopener">Linux Fundamentals ↗</a></li><li><a href="https://academy.hackthebox.com/achievement/1970850/34" target="_blank" rel="noopener">Introduction to Networking ↗</a></li><li>Setting Up</li></ul>
+              <ul class="tags">
+                <li><a href="https://academy.hackthebox.com/achievement/1970850/49" target="_blank" rel="noopener">Windows Fundamentals ↗</a></li>
+                <li><a href="https://academy.hackthebox.com/achievement/1970850/18" target="_blank" rel="noopener">Linux Fundamentals ↗</a></li>
+                <li><a href="https://academy.hackthebox.com/achievement/1970850/34" target="_blank" rel="noopener">Introduction to Networking ↗</a></li>
+                <li>Setting Up</li>
+              </ul>
             </div>
           </li>
           <li class="row">
             <div class="row-date">In progress</div>
             <div class="row-body">
-              <h4>Information Security Foundations</h4>
+              <h3>Information Security Foundations</h3>
               <p class="row-sub">Hack The Box Academy · Skill Path · 12 modules</p>
-              <div class="progress" role="progressbar" aria-valuenow="57" aria-valuemin="0" aria-valuemax="100" aria-label="Path progress"><span class="w-56"></span></div>
-              <p class="progress-label">56.6% completed</p>
-            </div>
-          </li>
-          <li class="row row-muted">
-            <div class="row-date">Next</div>
-            <div class="row-body">
-              <h4>CCNA · CompTIA Security+</h4>
-              <p>Currently preparing for these.</p>
+              <div class="progress" role="progressbar" aria-valuenow="57" aria-valuemin="0" aria-valuemax="100" aria-valuetext="56.6 percent completed" aria-label="Information Security Foundations progress"><span class="w-56"></span></div>
+              <p class="progress-label">56.6% completed · Preparing next for CCNA &amp; CompTIA Security+</p>
             </div>
           </li>
         </ol>
       </section>
 
-      <section id="ctf-projects">
-        <h3 class="sticky-label">CTF &amp; Projects</h3>
-
+      <section id="education" aria-labelledby="heading-education">
+        <h2 class="section-heading" id="heading-education">Education</h2>
         <ol class="rows">
           <li class="row">
-            <div class="row-date">Nov 2026</div>
+            <div class="row-date">Present – 2028</div>
             <div class="row-body">
-              <h4><a href="certs/Unit7000%20CTF%20certification.pdf" target="_blank" rel="noopener">Pre-DevFest CTF Challenge · 1st Runner-Up <span class="arrow">↗</span></a></h4>
-              <p class="row-sub">Hosted by UNIT7000 and GDG WMSU · Nov 28 – 30, 2026</p>
-              <p>Placed 2nd overall, capturing all 14 flags for 2,670 points.</p>
-              <ul class="tags"><li>Web</li><li>Crypto</li><li>Forensics</li><li>Reversing</li><li>OSINT</li><li>Boot2Root</li></ul>
+              <h3>BS Information Technology · Adamson University</h3>
+              <p class="row-sub">Manila · Expected graduation Aug 2028</p>
+              <p>Sophomore focusing on security fundamentals, networking, and programming.</p>
             </div>
           </li>
           <li class="row">
-            <div class="row-date">Ongoing</div>
+            <div class="row-date">2024 – 2026</div>
             <div class="row-body">
-              <h4>CTF Practice · Hack The Box &amp; picoCTF</h4>
-              <p class="row-sub">Where I practice my CTF skills</p>
-              <p>80 picoCTF challenges solved: 57 easy and 23 medium. Machines and Academy modules on Hack The Box.</p>
-              <ul class="tags"><li><a href="https://learn.cylabacademy.org/users/Mictography" target="_blank" rel="noopener">picoCTF profile ↗</a></li><li><a href="https://profile.hackthebox.com/profile/01a1555e-8d0d-7370-afc0-90f8a5e5411a" target="_blank" rel="noopener">Hack The Box profile ↗</a></li></ul>
-            </div>
-          </li>
-          <li class="row">
-            <div class="row-date">Nov 2026</div>
-            <div class="row-body">
-              <h4>SANS Institute Veterans Day CTF 2026</h4>
-              <p class="row-sub">Solo · Online</p>
-              <p>Placed 32nd of 300+ players, solving 31 of 45 challenges.</p>
-              <ul class="tags"><li>Web Offensive</li><li>Forensics</li><li>CTF</li></ul>
-            </div>
-          </li>
-          <li class="row">
-            <div class="row-date">2026</div>
-            <div class="row-body">
-              <h4><a href="https://github.com/michaaelkys" target="_blank" rel="noopener">This Portfolio <span class="arrow">↗</span></a></h4>
-              <p>A hand-built personal site in HTML, CSS, and JavaScript, hosted on Vercel.</p>
-              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Vercel</li></ul>
-            </div>
-          </li>
-          <li class="row row-muted">
-            <div class="row-date">Soon</div>
-            <div class="row-body">
-              <h4>Home Security Lab</h4>
-              <p>Hands-on labs practicing network and endpoint security in VirtualBox.</p>
+              <h3>BSIT, Specialization in Cybersecurity · Far Eastern University Institute of Technology</h3>
+              <p class="row-sub">Manila</p>
+              <p>Completed two years in the Cybersecurity specialization before transferring to Adamson University.</p>
             </div>
           </li>
         </ol>
       </section>
 
-      <section id="notes">
-        <h3 class="sticky-label">Notes</h3>
+      <section id="notes" aria-labelledby="heading-notes">
+        <h2 class="section-heading" id="heading-notes">Notes &amp; Updates</h2>
         <ul class="notes">
-          <li><a href="#ctf-projects"><span class="note-date">Nov 2026</span><span class="note-title">1st Runner-Up at the Pre-DevFest CTF Challenge (UNIT7000 × GDG WMSU)</span><span class="note-tag">ctf</span></a></li>
-          <li><a href="posts/hello-world.html"><span class="note-date">Nov 2026</span><span class="note-title">Hello, world: why I started this site <span class="arrow">↗</span></span><span class="note-tag">update</span></a></li>
-          <li><a href="certs/python-essentials-1.pdf" target="_blank" rel="noopener"><span class="note-date">Nov 2026</span><span class="note-title">Earned Cisco Python Essentials 1 <span class="arrow">↗</span></span><span class="note-tag">certs</span></a></li>
-          <li><a href="#certifications"><span class="note-date">Nov 2026</span><span class="note-title">Earned Cisco Endpoint Security and Networking Basics certificates</span><span class="note-tag">certs</span></a></li>
-          <li><a href="https://academy.hackthebox.com/achievement/1970850/49" target="_blank" rel="noopener"><span class="note-date">Oct 2026</span><span class="note-title">Completed Hack The Box Academy: Windows Fundamentals <span class="arrow">↗</span></span><span class="note-tag">htb</span></a></li>
-          <li><a href="https://www.linkedin.com/in/michael-concepcion-8505ba379/recent-activity/all/" target="_blank" rel="noopener"><span class="note-date">2025</span><span class="note-title">Tip: Always be passionate even when you keep failing. You might never know that you're already two steps ahead. <span class="arrow">↗</span></span><span class="note-tag">tip</span></a></li>
-          <li class="row-muted"><span class="note-date">Soon</span><span class="note-title">Achieving new certifications: CCNA and CompTIA Security+</span><span class="note-tag">certs</span></li>
+          <li><a href="posts/hello-world.html"><span class="note-date">Nov 2026</span><span class="note-title">Hello, world: why I started this site <span class="arrow" aria-hidden="true">↗</span></span><span class="note-tag">update</span></a></li>
+          <li><a href="certs/python-essentials-1.pdf" target="_blank" rel="noopener"><span class="note-date">Nov 2026</span><span class="note-title">Earned Cisco Python Essentials 1 <span class="arrow" aria-hidden="true">↗</span></span><span class="note-tag">certs</span></a></li>
+          <li><a href="https://academy.hackthebox.com/achievement/1970850/49" target="_blank" rel="noopener"><span class="note-date">Oct 2026</span><span class="note-title">Completed Hack The Box Academy: Windows Fundamentals <span class="arrow" aria-hidden="true">↗</span></span><span class="note-tag">htb</span></a></li>
+          <li><a href="https://www.linkedin.com/in/michael-concepcion-8505ba379/recent-activity/all/" target="_blank" rel="noopener"><span class="note-date">2025</span><span class="note-title">Stay persistent through failed attempts: progress shows up before the flag does. <span class="arrow" aria-hidden="true">↗</span></span><span class="note-tag">note</span></a></li>
         </ul>
       </section>
 
       <footer class="foot">
-        <p>Designed and built by Michael Concepcion. Hosted on Vercel.</p>
-        <p class="foot-clock"><span>michaaelkys · Mict0gr4phy</span> · <span>Manila, PH</span> · <span data-clock></span></p>
+        <div class="foot-cta">
+          <h2>Open for cybersecurity &amp; IT internships.</h2>
+          <p>Based in Manila, PH. Reach out directly for internships, security roles, or CTF teams.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" data-email-action>Email for internship <span class="m-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="btn btn--secondary" data-copy-email>Copy email</button>
+          </div>
+        </div>
+        <div class="foot-meta">
+          <p>Designed and built by Michael Concepcion. Hosted on Vercel.</p>
+          <p class="foot-clock"><span>michaaelkys · Mict0gr4phy</span> · <span>Manila, PH</span> · <span data-clock></span></p>
+        </div>
       </footer>
     </main>
   </div>

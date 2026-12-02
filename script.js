@@ -1,299 +1,445 @@
-function buzz(pattern) {
-  const active = navigator.userActivation ? navigator.userActivation.hasBeenActive : true;
-  try { if (active && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+// Email assembly (keeps address out of static HTML without broken href="#")
+const EMAIL_ADDRESS = ["michaeloconcepcion2005", "gmail.com"].join("@");
+
+// Non-focus-stealing live status toast (UI/UX Pro Max: toast-accessibility, toast-dismiss, cancellable-state-transitions)
+const statusToast = document.getElementById("status-toast");
+let toastTimer = null;
+
+function showToast(message) {
+  if (!statusToast) return;
+  clearTimeout(toastTimer);
+  statusToast.textContent = message;
+  statusToast.classList.add("is-visible");
+  toastTimer = setTimeout(() => {
+    statusToast.classList.remove("is-visible");
+  }, 3400);
 }
 
-const phrases = [
-  "whoami",
-  "./hack --legally",
-  "cat focus.txt # red team",
-  "ls certs/ | wc -l # 7",
-  "nmap -p intern me # open"
-];
-const typedEl = document.getElementById("typed");
-let p = 0, c = 0, deleting = false;
-function type() {
-  const text = phrases[p];
-  typedEl.textContent = text.slice(0, c);
-  if (!deleting && c < text.length) { c++; setTimeout(type, 55); }
-  else if (!deleting) { deleting = true; setTimeout(type, 1900); }
-  else if (c > 0) { c--; setTimeout(type, 25); }
-  else { deleting = false; p = (p + 1) % phrases.length; setTimeout(type, 300); }
-}
-type();
-
-const spot = document.querySelector(".spotlight");
-window.addEventListener("pointermove", (e) => {
-  spot.style.setProperty("--x", e.clientX + "px");
-  spot.style.setProperty("--y", e.clientY + "px");
+document.querySelectorAll("[data-email-action]").forEach((el) => {
+  el.addEventListener("click", () => {
+    window.location.href = "mailto:" + EMAIL_ADDRESS;
+  });
 });
 
+document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+  const defaultLabel = btn.textContent.trim();
+  let resetTimer = null;
+
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL_ADDRESS);
+      btn.textContent = "Email copied";
+      showToast("Copied " + EMAIL_ADDRESS + " to clipboard.");
+    } catch (err) {
+      window.location.href = "mailto:" + EMAIL_ADDRESS;
+      return;
+    }
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      btn.textContent = defaultLabel;
+    }, 1800);
+  });
+});
+
+// rAF-throttled active sidebar section indicator (UI/UX Pro Max: reduce-reflows, debounce-throttle)
 const navLinks = document.querySelectorAll(".side-nav a");
-const sections = [...navLinks].map(a => document.querySelector(a.getAttribute("href")));
-function setActive() {
+const sections = [...navLinks]
+  .map((a) => document.querySelector(a.getAttribute("href")))
+  .filter(Boolean);
+
+let scrollRaf = 0;
+
+function updateActiveNav() {
+  scrollRaf = 0;
+  if (!sections.length) return;
+  const threshold = window.innerHeight * 0.35;
   let current = sections[0];
   for (const s of sections) {
-    if (s.getBoundingClientRect().top <= window.innerHeight * 0.35) current = s;
+    if (s.getBoundingClientRect().top <= threshold) {
+      current = s;
+    }
   }
-  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1];
-  navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current.id));
-  if (window.onSectionChange && current.id !== window.lastSection) {
-    if (window.lastSection) window.onSectionChange(current.id);
+  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+    current = sections[sections.length - 1];
   }
-  window.lastSection = current.id;
+  navLinks.forEach((a) => {
+    const active = a.getAttribute("href") === "#" + current.id;
+    a.classList.toggle("active", active);
+    if (active) {
+      a.setAttribute("aria-current", "location");
+    } else {
+      a.removeAttribute("aria-current");
+    }
+  });
 }
-window.addEventListener("scroll", setActive, { passive: true });
-setActive();
 
+function scheduleNavUpdate() {
+  if (scrollRaf) return;
+  scrollRaf = window.requestAnimationFrame(updateActiveNav);
+}
+
+window.addEventListener("scroll", scheduleNavUpdate, { passive: true });
+window.addEventListener("resize", scheduleNavUpdate, { passive: true });
+updateActiveNav();
+
+// Mobile navigation dialog with focus trap, inert toggle & Escape route (UI/UX Pro Max: dialog-focus)
 const menuBtn = document.querySelector(".menu-btn");
 const overlay = document.getElementById("overlay");
-function toggleMenu(open) {
+
+function toggleMenu(open, restoreFocus = false) {
+  if (!menuBtn || !overlay) return;
   overlay.classList.toggle("open", open);
-  overlay.setAttribute("aria-hidden", !open);
-  menuBtn.setAttribute("aria-expanded", open);
+  overlay.setAttribute("aria-hidden", String(!open));
+  overlay.inert = !open;
+  menuBtn.setAttribute("aria-expanded", String(open));
   menuBtn.textContent = open ? "Close" : "Menu";
-  buzz([15, 40, 15]);
-}
-menuBtn.addEventListener("click", () => toggleMenu(!overlay.classList.contains("open")));
-overlay.querySelectorAll("a").forEach(a => a.addEventListener("click", () => toggleMenu(false)));
+  document.body.classList.toggle("menu-open", open);
 
+  if (open) {
+    const firstLink = overlay.querySelector("a, button");
+    if (firstLink) firstLink.focus();
+  } else if (restoreFocus) {
+    menuBtn.focus();
+  }
+}
+
+if (menuBtn && overlay) {
+  overlay.inert = true;
+
+  menuBtn.addEventListener("click", () => {
+    const willOpen = !overlay.classList.contains("open");
+    toggleMenu(willOpen, !willOpen);
+  });
+
+  overlay.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => toggleMenu(false, false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!overlay.classList.contains("open")) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      toggleMenu(false, true);
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = [menuBtn, ...overlay.querySelectorAll("a, button")];
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+}
+
+// Manila live clocks (tabular-nums prevents width jitter)
 const clocks = document.querySelectorAll("[data-clock]");
-function tick() {
-  const now = new Date().toLocaleString("en-US", {
-    timeZone: "Asia/Manila", month: "numeric", day: "numeric", year: "numeric",
-    hour: "numeric", minute: "2-digit", second: "2-digit"
-  });
-  clocks.forEach(el => el.textContent = now);
-}
-tick();
-setInterval(tick, 1000);
-
-const emailLink = document.getElementById("email-link");
-emailLink.href = "mailto:" + "michaeloconcepcion2005" + "@" + "gmail.com";
-
-const tabs = document.querySelectorAll(".track-tabs button");
-const player = document.querySelector(".spotify-slot iframe");
-tabs.forEach((btn) => btn.addEventListener("click", () => {
-  const m = btn.dataset.track.match(/track\/([A-Za-z0-9]+)/);
-  if (!m) return;
-  tabs.forEach(t => t.setAttribute("aria-selected", t === btn));
-  player.src = `https://open.spotify.com/embed/track/${m[1]}?utm_source=generator&theme=0`;
-}));
-
-const cover = document.querySelector(".cover");
-const word = document.querySelector(".wordmark");
-const kicker = document.querySelector(".kicker");
-function layoutCover() {
-  const cr = cover.getBoundingClientRect();
-  const fs = parseFloat(getComputedStyle(word).fontSize);
-  const wr = word.getBoundingClientRect();
-  const glyphBottom = wr.top - cr.top + wr.height / 2 + fs * 0.36;
-  const figTop = glyphBottom + fs * 0.06;
-  cover.style.setProperty("--fig-top", figTop + "px");
-  cover.style.setProperty("--side-top", (figTop + 30) + "px");
-  kicker.style.top = (glyphBottom + 14) + "px";
-}
-layoutCover();
-window.addEventListener("resize", layoutCover);
-document.fonts && document.fonts.ready.then(layoutCover);
-
-const logLines = [
-  "$ nmap -sV -p- michaaelkys.github.io",
-  "Starting Nmap 7.94 ( https://nmap.org )",
-  "Nmap scan report for michaaelkys.github.io",
-  "PORT      STATE  SERVICE   VERSION",
-  "22/tcp    open   ssh       OpenSSH 9.6",
-  "80/tcp    open   http      nginx",
-  "443/tcp   open   https     nginx",
-  "1337/tcp  open   internship  ready-to-learn 1.0",
-  "",
-  "$ gobuster dir -u http://target -w common.txt",
-  "/admin                (Status: 403)",
-  "/login                (Status: 200)",
-  "/backup               (Status: 301)",
-  "",
-  "$ john --wordlist=rockyou.txt hash.txt",
-  "Loaded 1 password hash (Raw-MD5)",
-  "password123      (admin)",
-  "",
-  "$ sqlmap -u 'http://target/item?id=1' --batch",
-  "[INFO] GET parameter 'id' is vulnerable",
-  "",
-  "$ nc -lvnp 4444",
-  "listening on [any] 4444 ...",
-  "",
-  "$ cat flag.txt",
-  "flag{br34k_1t_t0_d3f3nd_1t}",
-  "",
-  "$ tshark -r capture.pcap -Y http.request",
-  "  1 0.000  10.10.14.2 -> 10.10.10.5  HTTP GET /",
-  "",
-];
-const block = logLines.join("\n");
-document.getElementById("scroll-log").textContent = (block + "\n").repeat(6);
-
 const shortClocks = document.querySelectorAll("[data-clock-short]");
-function tickShort() {
-  const t = new Date().toLocaleTimeString("en-US", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit", second: "2-digit" });
-  shortClocks.forEach(el => el.textContent = t);
-}
-tickShort(); setInterval(tickShort, 1000);
 
-const soundBtn = document.querySelector(".sound-toggle");
-let soundOn = false, ctx = null, lastHover = null, lastHoverTime = 0;
-try { soundOn = localStorage.getItem("sound") === "on"; } catch (e) {}
-
-function tone(freq, dur, type = "sine", vol = 0.04, slideTo = null) {
-  if (!soundOn || !ctx) return;
-  const t = ctx.currentTime;
-  const osc = ctx.createOscillator(), gain = ctx.createGain();
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, t);
-  if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
-  gain.gain.setValueAtTime(vol, t);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  osc.connect(gain).connect(ctx.destination);
-  osc.start(t); osc.stop(t + dur + 0.02);
-}
-const hoverBlip = () => tone(1400, 0.035, "sine", 0.025);
-const clickSound = () => { tone(520, 0.05, "triangle", 0.06, 900); setTimeout(() => tone(1100, 0.04, "sine", 0.03), 35); };
-
-function setSound(on) {
-  soundOn = on;
-  soundBtn.setAttribute("aria-pressed", on);
-  soundBtn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
-  soundBtn.title = "Sound: " + (on ? "on" : "off");
-  try { localStorage.setItem("sound", on ? "on" : "off"); } catch (e) {}
-  if (on) {
-    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === "suspended") ctx.resume();
-  }
-  if (window.ambient) on ? window.ambient.start() : window.ambient.stop();
-}
-setSound(soundOn);
-document.addEventListener("pointerdown", () => {
-  if (soundOn && ctx && ctx.state === "suspended") ctx.resume();
-  if (soundOn && window.ambient) window.ambient.start();
-}, { once: true });
-
-soundBtn.addEventListener("click", (e) => {
-  e.stopPropagation();
-  setSound(!soundOn);
-  if (soundOn) clickSound();
-  buzz(10);
-});
-
-const HOVER_TARGETS = "a, button, .row, .float-tag, .notes li, .tags li";
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  document.addEventListener("pointerover", (e) => {
-    const el = e.target.closest(HOVER_TARGETS);
-    if (!el || el === lastHover || el === soundBtn) return;
-    lastHover = el;
-    const now = performance.now();
-    if (now - lastHoverTime < 45) return;
-    lastHoverTime = now;
-    hoverBlip();
-  });
-  document.addEventListener("pointerout", (e) => {
-    if (lastHover && !lastHover.contains(e.relatedTarget)) lastHover = null;
-  });
-}
-
-document.addEventListener("click", (e) => {
-  const el = e.target.closest("a, button");
-  if (!el || el === soundBtn || el === menuBtn) return;
-  clickSound();
-  buzz(10);
-});
-menuBtn.addEventListener("click", () => clickSound());
-
-window.onSectionChange = () => buzz(6);
-
-window.ambient = (() => {
-  let master, filter, delay, running = false, chordTimer, sparkleTimer, voices = [], pausedForSpotify = false;
-  const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
-  const chords = [[45, 52, 60, 64], [41, 48, 57, 64], [38, 50, 57, 65], [40, 47, 55, 62]];
-  const sparkleNotes = [69, 72, 74, 76, 79, 81, 84];
-  let chordIndex = 0;
-  const VOLUME = 0.07;
-
-  function build() {
-    master = ctx.createGain(); master.gain.value = 0;
-    filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 900; filter.Q.value = 0.7;
-    const lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
-    lfo.frequency.value = 0.05; lfoGain.gain.value = 350;
-    lfo.connect(lfoGain).connect(filter.frequency); lfo.start();
-    delay = ctx.createDelay(2); delay.delayTime.value = 0.48;
-    const fb = ctx.createGain(); fb.gain.value = 0.38;
-    delay.connect(fb).connect(delay);
-    delay.connect(master);
-    filter.connect(master);
-    master.connect(ctx.destination);
-    const sub = ctx.createOscillator(), subGain = ctx.createGain();
-    sub.type = "sine"; sub.frequency.value = midi(33); subGain.gain.value = 0.35;
-    sub.connect(subGain).connect(master); sub.start();
-  }
-
-  function playChord() {
-    const t = ctx.currentTime, notes = chords[chordIndex++ % chords.length];
-    voices.forEach(v => { v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0, t + 5); v.oscs.forEach(o => o.stop(t + 5.2)); });
-    voices = notes.map((n) => {
-      const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.09, t + 5);
-      const oscs = [-7, 7].map((detune) => {
-        const o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.value = midi(n); o.detune.value = detune;
-        o.connect(g); o.start(t); return o;
-      });
-      g.connect(filter);
-      return { g, oscs };
+function tickClocks() {
+  const now = new Date();
+  if (clocks.length) {
+    const full = now.toLocaleString("en-US", {
+      timeZone: "Asia/Manila",
+      month: "numeric",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+    clocks.forEach((el) => {
+      el.textContent = full;
     });
   }
+  if (shortClocks.length) {
+    const shortTime = now.toLocaleTimeString("en-US", {
+      timeZone: "Asia/Manila",
+      hour: "numeric",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+    shortClocks.forEach((el) => {
+      el.textContent = shortTime;
+    });
+  }
+}
 
-  function sparkle() {
-    if (!running) return;
-    const t = ctx.currentTime, n = sparkleNotes[Math.floor(Math.random() * sparkleNotes.length)];
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "sine"; o.frequency.value = midi(n);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.5);
-    o.connect(g); g.connect(delay); g.connect(master);
-    o.start(t); o.stop(t + 2.6);
-    sparkleTimer = setTimeout(sparkle, 4000 + Math.random() * 6000);
+tickClocks();
+setInterval(tickClocks, 1000);
+
+// Shared WAI-ARIA roving tablist helper (ArrowLeft/ArrowRight/Home/End keyboard navigation)
+function bindTablist(tabs, panel, onSelect) {
+  if (!tabs.length) return;
+  const list = [...tabs];
+
+  function activate(btn, moveFocus) {
+    list.forEach((t) => {
+      const selected = t === btn;
+      t.setAttribute("aria-selected", String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    });
+    if (panel && btn.id) {
+      panel.setAttribute("aria-labelledby", btn.id);
+    }
+    onSelect(btn);
+    if (moveFocus) btn.focus();
   }
 
-  function fadeTo(v, secs) {
-    const t = ctx.currentTime;
-    master.gain.cancelScheduledValues(t);
-    master.gain.setValueAtTime(master.gain.value, t);
-    master.gain.linearRampToValueAtTime(v, t + secs);
-  }
-
-  function start() {
-    if (!ctx || running || pausedForSpotify || document.hidden) return;
-    if (ctx.state === "suspended") ctx.resume();
-    if (!master) build();
-    running = true;
-    playChord(); chordTimer = setInterval(playChord, 12000);
-    sparkleTimer = setTimeout(sparkle, 3000);
-    fadeTo(VOLUME, 4);
-  }
-
-  function stop(secs = 2) {
-    if (!running) return;
-    running = false;
-    clearInterval(chordTimer); clearTimeout(sparkleTimer);
-    fadeTo(0, secs);
-  }
-
-  window.addEventListener("blur", () => {
-    setTimeout(() => {
-      if (document.activeElement && document.activeElement.tagName === "IFRAME" && running) {
-        pausedForSpotify = true; stop(1.5);
+  list.forEach((btn, idx) => {
+    btn.addEventListener("click", () => activate(btn, false));
+    btn.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = (idx + 1) % list.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + list.length) % list.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = list.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        activate(list[next], true);
       }
-    }, 0);
+    });
   });
-  soundBtn.addEventListener("click", () => { pausedForSpotify = false; if (soundOn) start(); });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stop(0.5); else if (soundOn) start();
-  });
+}
 
-  return { start, stop };
-})();
+// Interactive Terminal Workflow Tabs
+const WORKFLOWS = {
+  web: [
+    "$ ffuf -u http://target/FUZZ -w common.txt -mc 200,301,403",
+    "/admin                  [Status: 403]",
+    "/api/v1/login           [Status: 200]",
+    "/backup                 [Status: 301]",
+    "# Web offensive stack: Burp Suite · sqlmap · ffuf · Gobuster"
+  ].join("\n"),
+  forensics: [
+    "$ tshark -r capture.pcap -Y \"http.request.method == POST\" -T fields -e ip.src -e http.file_data",
+    "10.10.14.2   token=c2Vzc2lvbl9leGZpbA==",
+    "$ echo \"c2Vzc2lvbl9leGZpbA==\" | base64 -d",
+    "session_exfil",
+    "# Forensics stack: Wireshark · CyberChef · Ghidra · Splunk"
+  ].join("\n"),
+  network: [
+    "$ nmap -sC -sV -p 22,80,443 10.10.10.5",
+    "22/tcp   open  ssh    OpenSSH 9.6",
+    "80/tcp   open  http   nginx",
+    "443/tcp  open  https  nginx (TLS 1.3)",
+    "# Networking stack: Nmap · Netcat · Packet Tracer · Kali Linux"
+  ].join("\n")
+};
+
+const termTabs = document.querySelectorAll(".term-tabs button");
+const termOutput = document.getElementById("term-output");
+
+bindTablist(termTabs, termOutput, (btn) => {
+  const key = btn.dataset.term;
+  if (!WORKFLOWS[key] || !termOutput) return;
+  const codeEl = termOutput.querySelector("code") || termOutput;
+  codeEl.textContent = WORKFLOWS[key];
+});
+
+// Spotify top 3 track switcher
+const trackTabs = document.querySelectorAll(".track-tabs button");
+const spotifyPanel = document.getElementById("spotify-panel");
+const player = document.querySelector(".spotify-slot iframe");
+
+bindTablist(trackTabs, spotifyPanel, (btn) => {
+  if (!player) return;
+  const m = btn.dataset.track && btn.dataset.track.match(/track\/([A-Za-z0-9]+)/);
+  if (!m) return;
+  player.src = `https://open.spotify.com/embed/track/${m[1]}?utm_source=generator&theme=0`;
+});
+
+// Optional ambient sound toggle (off by default, calm WebAudio synth only)
+const soundBtn = document.querySelector(".sound-toggle");
+
+if (soundBtn) {
+  let soundOn = false;
+  let ctx = null;
+  try {
+    soundOn = localStorage.getItem("sound") === "on";
+  } catch (e) {}
+
+  const ambient = (() => {
+    let master;
+    let filter;
+    let delay;
+    let running = false;
+    let chordTimer;
+    let sparkleTimer;
+    let voices = [];
+    let pausedForSpotify = false;
+    let chordIndex = 0;
+
+    const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
+    const chords = [
+      [45, 52, 60, 64],
+      [41, 48, 57, 64],
+      [38, 50, 57, 65],
+      [40, 47, 55, 62]
+    ];
+    const sparkleNotes = [69, 72, 74, 76, 79, 81, 84];
+    const VOLUME = 0.06;
+
+    function build() {
+      master = ctx.createGain();
+      master.gain.value = 0;
+      filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 900;
+      filter.Q.value = 0.7;
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      lfo.frequency.value = 0.05;
+      lfoGain.gain.value = 350;
+      lfo.connect(lfoGain).connect(filter.frequency);
+      lfo.start();
+      delay = ctx.createDelay(2);
+      delay.delayTime.value = 0.48;
+      const fb = ctx.createGain();
+      fb.gain.value = 0.38;
+      delay.connect(fb).connect(delay);
+      delay.connect(master);
+      filter.connect(master);
+      master.connect(ctx.destination);
+      const sub = ctx.createOscillator();
+      const subGain = ctx.createGain();
+      sub.type = "sine";
+      sub.frequency.value = midi(33);
+      subGain.gain.value = 0.35;
+      sub.connect(subGain).connect(master);
+      sub.start();
+    }
+
+    function playChord() {
+      const t = ctx.currentTime;
+      const notes = chords[chordIndex++ % chords.length];
+      voices.forEach((v) => {
+        v.g.gain.cancelScheduledValues(t);
+        v.g.gain.setValueAtTime(v.g.gain.value, t);
+        v.g.gain.linearRampToValueAtTime(0, t + 5);
+        v.oscs.forEach((o) => o.stop(t + 5.2));
+      });
+      voices = notes.map((n) => {
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(0.09, t + 5);
+        const oscs = [-7, 7].map((detune) => {
+          const o = ctx.createOscillator();
+          o.type = "sawtooth";
+          o.frequency.value = midi(n);
+          o.detune.value = detune;
+          o.connect(g);
+          o.start(t);
+          return o;
+        });
+        g.connect(filter);
+        return { g, oscs };
+      });
+    }
+
+    function sparkle() {
+      if (!running) return;
+      const t = ctx.currentTime;
+      const n = sparkleNotes[Math.floor(Math.random() * sparkleNotes.length)];
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = midi(n);
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.05, t + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.5);
+      o.connect(g);
+      g.connect(delay);
+      g.connect(master);
+      o.start(t);
+      o.stop(t + 2.6);
+      sparkleTimer = setTimeout(sparkle, 4000 + Math.random() * 6000);
+    }
+
+    function fadeTo(v, secs) {
+      const t = ctx.currentTime;
+      master.gain.cancelScheduledValues(t);
+      master.gain.setValueAtTime(master.gain.value, t);
+      master.gain.linearRampToValueAtTime(v, t + secs);
+    }
+
+    function start() {
+      if (!ctx || running || pausedForSpotify || document.hidden) return;
+      if (ctx.state === "suspended") ctx.resume();
+      if (!master) build();
+      running = true;
+      playChord();
+      chordTimer = setInterval(playChord, 12000);
+      sparkleTimer = setTimeout(sparkle, 3000);
+      fadeTo(VOLUME, 4);
+    }
+
+    function stop(secs = 2) {
+      if (!running) return;
+      running = false;
+      clearInterval(chordTimer);
+      clearTimeout(sparkleTimer);
+      fadeTo(0, secs);
+    }
+
+    window.addEventListener("blur", () => {
+      setTimeout(() => {
+        if (document.activeElement && document.activeElement.tagName === "IFRAME" && running) {
+          pausedForSpotify = true;
+          stop(1.5);
+        }
+      }, 0);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop(0.5);
+      else if (soundOn) start();
+    });
+
+    return {
+      start,
+      stop,
+      clearSpotifyPause() {
+        pausedForSpotify = false;
+      }
+    };
+  })();
+
+  function setSound(on) {
+    soundOn = on;
+    soundBtn.setAttribute("aria-pressed", String(on));
+    soundBtn.setAttribute("aria-label", on ? "Turn ambient sound off" : "Turn ambient sound on");
+    soundBtn.title = "Ambient sound: " + (on ? "on" : "off");
+    try {
+      localStorage.setItem("sound", on ? "on" : "off");
+    } catch (e) {}
+    if (on) {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      ambient.start();
+    } else {
+      ambient.stop();
+    }
+  }
+
+  setSound(soundOn);
+
+  document.addEventListener(
+    "pointerdown",
+    () => {
+      if (soundOn && ctx && ctx.state === "suspended") ctx.resume();
+      if (soundOn) ambient.start();
+    },
+    { once: true }
+  );
+
+  soundBtn.addEventListener("click", () => {
+    ambient.clearSpotifyPause();
+    setSound(!soundOn);
+  });
+}
