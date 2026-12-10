@@ -1200,6 +1200,10 @@ img {
   width: 56.6%;
 }
 
+.progress .w-69 {
+  width: 69.4%;
+}
+
 .progress span {
   display: block;
   height: 100%;
