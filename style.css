@@ -1015,6 +1015,105 @@ img {
   transition: transform var(--dur-zoom-out) var(--ease);
 }
 
+/* Multi-photo gallery for live event proof cards (no captions under photos) */
+.proof-gallery {
+  background: #100b0c;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proof-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gallery-item {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(244, 232, 229, 0.08);
+  background: var(--bg);
+}
+
+.gallery-item--lead {
+  aspect-ratio: 16 / 10;
+}
+
+.proof-gallery-strip .gallery-item {
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-item picture,
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--dur-zoom-out) var(--ease);
+}
+
+.gallery-item--lead img {
+  object-position: center 28%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item:hover {
+    border-color: var(--accent);
+  }
+  .gallery-item:hover img {
+    transform: scale(1.03);
+    transition-duration: var(--dur-zoom-in);
+  }
+}
+
+.proof-note {
+  margin-top: 10px;
+}
+
+.proof-roster {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: rgba(14, 10, 11, 0.55);
+  border: 1px solid var(--line);
+}
+
+.proof-roster-lbl {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.proof-members {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+  font-size: 0.875rem;
+  color: var(--heading);
+}
+
+@media (max-width: 540px) {
+  .proof-gallery {
+    padding: 8px;
+    gap: 6px;
+  }
+  .proof-gallery-strip {
+    gap: 6px;
+  }
+  .proof-members {
+    grid-template-columns: 1fr;
+  }
+}
+
 .proof-body {
   padding: 20px 22px 22px;
 }
