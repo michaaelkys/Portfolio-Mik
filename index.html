@@ -55,7 +55,10 @@
   </div>
 
   <section class="cover" id="top" aria-labelledby="hero-heading">
-    <div class="grain" aria-hidden="true"></div>
+    <div class="cover-backdrop" aria-hidden="true">
+      <div class="grain"></div>
+    </div>
+    <div class="cover-fade" aria-hidden="true"></div>
 
     <div class="cover-inner">
       <p class="wordmark enter-wordmark" aria-hidden="true">MIK</p>
@@ -221,29 +224,29 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
       <section id="ctf-projects" aria-labelledby="heading-ctf">
         <h2 class="section-heading" id="heading-ctf">CTF &amp; Proof</h2>
 
-        <div class="proof-grid">
+        <div class="proof-grid" data-gallery="CTF &amp; Proof">
           <article class="proof-card proof-card--static">
             <div class="proof-gallery" aria-label="HackForGov 5 event photos">
-              <a class="gallery-item gallery-item--lead" href="assets/hackforgov5-team.jpg" target="_blank" rel="noopener" aria-label="Open full photo of Team cyberf4lcons holding HackForGov 5 certificates">
+              <a class="gallery-item gallery-item--lead" href="assets/hackforgov5-team.jpg" data-webp="assets/hackforgov5-team.webp" data-title="HackForGov 5 · Team cyberf4lcons" aria-label="View photo: Team cyberf4lcons holding HackForGov 5 certificates">
                 <picture>
                   <source srcset="assets/hackforgov5-team.webp" type="image/webp">
                   <img src="assets/hackforgov5-team.jpg" alt="Team cyberf4lcons representing Adamson University holding their HackForGov 5 Certificates of Participation" width="1024" height="767" loading="lazy" decoding="async">
                 </picture>
               </a>
               <div class="proof-gallery-strip">
-                <a class="gallery-item" href="assets/hackforgov5-certs.jpg" target="_blank" rel="noopener" aria-label="Open full photo of all four HackForGov 5 Certificates of Participation">
+                <a class="gallery-item" href="assets/hackforgov5-certs.jpg" data-webp="assets/hackforgov5-certs.webp" data-title="HackForGov 5 · Certificates of Participation" aria-label="View photo: All four HackForGov 5 Certificates of Participation">
                   <picture>
                     <source srcset="assets/hackforgov5-certs.webp" type="image/webp">
                     <img src="assets/hackforgov5-certs.jpg" alt="Four framed DICT CERT-PH HackForGov 2026 NCR Qualifying Round certificates for Jan Michael M. Concepcion, John Lei M. Catanes, Kiel Ethan L. Lanzanas, and Ruth P. Cerilo" width="1000" height="749" loading="lazy" decoding="async">
                   </picture>
                 </a>
-                <a class="gallery-item" href="assets/hackforgov5-badges.jpg" target="_blank" rel="noopener" aria-label="Open full photo of all four Team cyberf4lcons HackForGov 5 badges">
+                <a class="gallery-item" href="assets/hackforgov5-badges.jpg" data-webp="assets/hackforgov5-badges.webp" data-title="HackForGov 5 · Team cyberf4lcons Badges" aria-label="View photo: All four Team cyberf4lcons HackForGov 5 badges">
                   <picture>
                     <source srcset="assets/hackforgov5-badges.webp" type="image/webp">
                     <img src="assets/hackforgov5-badges.jpg" alt="Four HackForGov 5 NCR participant badges for Adamson University teammates laid out on the competition table" width="674" height="900" loading="lazy" decoding="async">
                   </picture>
                 </a>
-                <a class="gallery-item" href="assets/hackforgov5-id.jpg" target="_blank" rel="noopener" aria-label="Open full photo of Jan Michael M. Concepcion HackForGov 5 participant badge">
+                <a class="gallery-item" href="assets/hackforgov5-id.jpg" data-webp="assets/hackforgov5-id.webp" data-title="HackForGov 5 · NCR Participant Badge" aria-label="View photo: Jan Michael M. Concepcion HackForGov 5 participant badge">
                   <picture>
                     <source srcset="assets/hackforgov5-id.webp" type="image/webp">
                     <img src="assets/hackforgov5-id.jpg" alt="HackForGov 5 National Capital Region participant badge for Jan Michael M. Concepcion of Adamson University" width="674" height="900" loading="lazy" decoding="async">
@@ -275,7 +278,7 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
           </article>
 
           <article class="proof-card">
-            <a class="proof-link" href="certs/Raijin%20CERT.png" target="_blank" rel="noopener">
+            <a class="proof-link gallery-item" href="certs/Raijin%20CERT.png" data-webp="assets/raijin-ctf-certificate.webp" data-title="Raijin CTF 2026 · Rank #51">
               <div class="proof-media proof-media--dark">
                 <picture>
                   <source srcset="assets/raijin-ctf-certificate.webp" type="image/webp">
@@ -283,7 +286,7 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
                 </picture>
               </div>
               <div class="proof-body">
-                <p class="proof-meta">Dec 2026 · Solo · Online · Open certificate</p>
+                <p class="proof-meta">Dec 2026 · Solo · Online · View certificate</p>
                 <h3>Raijin CTF 2026 · Rank #51 <span class="arrow" aria-hidden="true">↗</span></h3>
                 <p>Played solo against 600 players across 250 teams and finished 51st, with 26 solves for 3,400 points.</p>
                 <ul class="tags">
@@ -294,8 +297,9 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
               </div>
             </a>
           </article>
+
           <article class="proof-card">
-            <a class="proof-link" href="certs/Unit7000%20CTF%20certification.pdf" target="_blank" rel="noopener">
+            <a class="proof-link gallery-item" href="certs/Unit7000_CTF_certificate.png" data-webp="assets/unit7000-ctf-certificate.webp" data-title="Pre-DevFest CTF · 1st Runner-Up" data-pdf="certs/Unit7000%20CTF%20certification.pdf">
               <div class="proof-media proof-media--light">
                 <picture>
                   <source srcset="assets/unit7000-ctf-certificate.webp" type="image/webp">
@@ -303,7 +307,7 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
                 </picture>
               </div>
               <div class="proof-body">
-                <p class="proof-meta">Nov 2026 · UNIT7000 &times; GDG WMSU · Open certificate PDF</p>
+                <p class="proof-meta">Nov 2026 · UNIT7000 &times; GDG WMSU · View certificate</p>
                 <h3>Pre-DevFest CTF Challenge · 1st Runner-Up <span class="arrow" aria-hidden="true">↗</span></h3>
                 <p>Placed 2nd overall across Web, Crypto, Forensics, Reversing, OSINT, and Boot2Root, capturing all 14 flags for 2,670 points.</p>
                 <ul class="tags">
@@ -315,23 +319,25 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
             </a>
           </article>
 
-          <article class="proof-card proof-card--static">
-            <div class="proof-media proof-media--dark">
-              <picture>
-                <source srcset="assets/sans-ctf-scoreboard.webp" type="image/webp">
-                <img src="assets/sans-ctf-scoreboard.jpg" alt="SANS Institute Veterans Day CTF 2026 scoreboard showing 32nd place, 31 of 45 challenges completed, 4,508 points, 5/5 Web Portal Offensive and 6/6 Forensics" width="799" height="225" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <div class="proof-body">
-              <p class="proof-meta">Nov 2026 · Solo · Online</p>
-              <h3>SANS Institute Veterans Day CTF 2026</h3>
-              <p>Placed 32nd of 300+ players, solving 31 of 45 challenges for 4,508 points, including 5/5 in Web Portal Offensive and 6/6 in Forensics.</p>
-              <ul class="tags">
-                <li>Web Offensive 5/5</li>
-                <li>Forensics 6/6</li>
-                <li>32nd / 300+</li>
-              </ul>
-            </div>
+          <article class="proof-card">
+            <a class="proof-link gallery-item" href="assets/sans-ctf-scoreboard.jpg" data-webp="assets/sans-ctf-scoreboard.webp" data-title="SANS Institute Veterans Day CTF 2026">
+              <div class="proof-media proof-media--dark">
+                <picture>
+                  <source srcset="assets/sans-ctf-scoreboard.webp" type="image/webp">
+                  <img src="assets/sans-ctf-scoreboard.jpg" alt="SANS Institute Veterans Day CTF 2026 scoreboard showing 32nd place, 31 of 45 challenges completed, 4,508 points, 5/5 Web Portal Offensive and 6/6 Forensics" width="799" height="225" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="proof-body">
+                <p class="proof-meta">Nov 2026 · Solo · Online · View scoreboard</p>
+                <h3>SANS Institute Veterans Day CTF 2026 <span class="arrow" aria-hidden="true">↗</span></h3>
+                <p>Placed 32nd of 300+ players, solving 31 of 45 challenges for 4,508 points, including 5/5 in Web Portal Offensive and 6/6 in Forensics.</p>
+                <ul class="tags">
+                  <li>Web Offensive 5/5</li>
+                  <li>Forensics 6/6</li>
+                  <li>32nd / 300+</li>
+                </ul>
+              </div>
+            </a>
           </article>
         </div>
       </section>
@@ -529,6 +535,48 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
         </div>
       </footer>
     </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true" inert>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-head">
+        <div class="lightbox-meta">
+          <span class="lightbox-counter" id="lightbox-counter" aria-live="polite">01 / 07</span>
+          <span class="lightbox-title" id="lightbox-title">CTF &amp; Proof</span>
+        </div>
+        <div class="lightbox-head-actions">
+          <a class="lightbox-action" id="lightbox-pdf" href="certs/Unit7000%20CTF%20certification.pdf" target="_blank" rel="noopener" hidden>Open PDF <span aria-hidden="true">↗</span></a>
+          <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close photo viewer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.29 19.7 2.88 18.29 9.17 12 2.88 5.71 4.29 4.3l6.3 6.29 6.29-6.3 1.42 1.42Z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage" id="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12l4.58-4.59Z"/></svg>
+        </button>
+
+        <div class="lightbox-frame">
+          <div class="lightbox-picture" id="lightbox-picture">
+            <img class="lightbox-img" id="lightbox-img" src="assets/hackforgov5-team.webp" alt="">
+          </div>
+        </div>
+
+        <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12l-4.58 4.59Z"/></svg>
+        </button>
+      </div>
+
+      <div class="lightbox-foot">
+        <div class="lightbox-thumbs" id="lightbox-thumbs" role="tablist" aria-label="Select photo"></div>
+        <div class="lightbox-mobile-nav">
+          <button type="button" class="btn btn--secondary btn--sm" data-lightbox-prev aria-label="Previous photo">← Prev</button>
+          <button type="button" class="btn btn--secondary btn--sm" data-lightbox-next aria-label="Next photo">Next →</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="script.js"></script>
