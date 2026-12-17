@@ -251,192 +251,163 @@ bindTablist(trackTabs, spotifyPanel, (btn) => {
   player.src = `https://open.spotify.com/embed/track/${m[1]}?utm_source=generator&theme=0`;
 });
 
-// Optional ambient sound toggle (off by default, calm WebAudio synth only)
+// Optional background music toggle (quiet ambient presence, off by default)
+// assets/bg-music.m4a already carries -14 dB headroom; TARGET_VOLUME trims another ~10 dB (~ -29 dBFS RMS)
 const soundBtn = document.querySelector(".sound-toggle");
+const bgAudio = document.getElementById("bg-music");
 
-if (soundBtn) {
+if (soundBtn && bgAudio) {
+  const TARGET_VOLUME = 0.30;
   let soundOn = false;
   let ctx = null;
+  let gainNode = null;
+  let pausedForSpotify = false;
+  let stopTimer = null;
+  let fallbackFade = null;
+
   try {
     soundOn = localStorage.getItem("sound") === "on";
   } catch (e) {}
 
-  const ambient = (() => {
-    let master;
-    let filter;
-    let delay;
-    let running = false;
-    let chordTimer;
-    let sparkleTimer;
-    let voices = [];
-    let pausedForSpotify = false;
-    let chordIndex = 0;
+  bgAudio.loop = true;
 
-    const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
-    const chords = [
-      [45, 52, 60, 64],
-      [41, 48, 57, 64],
-      [38, 50, 57, 65],
-      [40, 47, 55, 62]
-    ];
-    const sparkleNotes = [69, 72, 74, 76, 79, 81, 84];
-    const VOLUME = 0.06;
-
-    function build() {
-      master = ctx.createGain();
-      master.gain.value = 0;
-      filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 900;
-      filter.Q.value = 0.7;
-      const lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
-      lfo.frequency.value = 0.05;
-      lfoGain.gain.value = 350;
-      lfo.connect(lfoGain).connect(filter.frequency);
-      lfo.start();
-      delay = ctx.createDelay(2);
-      delay.delayTime.value = 0.48;
-      const fb = ctx.createGain();
-      fb.gain.value = 0.38;
-      delay.connect(fb).connect(delay);
-      delay.connect(master);
-      filter.connect(master);
-      master.connect(ctx.destination);
-      const sub = ctx.createOscillator();
-      const subGain = ctx.createGain();
-      sub.type = "sine";
-      sub.frequency.value = midi(33);
-      subGain.gain.value = 0.35;
-      sub.connect(subGain).connect(master);
-      sub.start();
+  function ensureGraph() {
+    if (gainNode || (!window.AudioContext && !window.webkitAudioContext)) return;
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const source = ctx.createMediaElementSource(bgAudio);
+      gainNode = ctx.createGain();
+      gainNode.gain.value = 0;
+      source.connect(gainNode).connect(ctx.destination);
+    } catch (e) {
+      ctx = null;
+      gainNode = null;
     }
+  }
 
-    function playChord() {
-      const t = ctx.currentTime;
-      const notes = chords[chordIndex++ % chords.length];
-      voices.forEach((v) => {
-        v.g.gain.cancelScheduledValues(t);
-        v.g.gain.setValueAtTime(v.g.gain.value, t);
-        v.g.gain.linearRampToValueAtTime(0, t + 5);
-        v.oscs.forEach((o) => o.stop(t + 5.2));
-      });
-      voices = notes.map((n) => {
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(0.09, t + 5);
-        const oscs = [-7, 7].map((detune) => {
-          const o = ctx.createOscillator();
-          o.type = "sawtooth";
-          o.frequency.value = midi(n);
-          o.detune.value = detune;
-          o.connect(g);
-          o.start(t);
-          return o;
-        });
-        g.connect(filter);
-        return { g, oscs };
-      });
-    }
+  function fadeGain(target, secs, onDone) {
+    clearTimeout(stopTimer);
+    clearInterval(fallbackFade);
 
-    function sparkle() {
-      if (!running) return;
-      const t = ctx.currentTime;
-      const n = sparkleNotes[Math.floor(Math.random() * sparkleNotes.length)];
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = "sine";
-      o.frequency.value = midi(n);
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(0.05, t + 0.05);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.5);
-      o.connect(g);
-      g.connect(delay);
-      g.connect(master);
-      o.start(t);
-      o.stop(t + 2.6);
-      sparkleTimer = setTimeout(sparkle, 4000 + Math.random() * 6000);
-    }
-
-    function fadeTo(v, secs) {
-      const t = ctx.currentTime;
-      master.gain.cancelScheduledValues(t);
-      master.gain.setValueAtTime(master.gain.value, t);
-      master.gain.linearRampToValueAtTime(v, t + secs);
-    }
-
-    function start() {
-      if (!ctx || running || pausedForSpotify || document.hidden) return;
-      if (ctx.state === "suspended") ctx.resume();
-      if (!master) build();
-      running = true;
-      playChord();
-      chordTimer = setInterval(playChord, 12000);
-      sparkleTimer = setTimeout(sparkle, 3000);
-      fadeTo(VOLUME, 4);
-    }
-
-    function stop(secs = 2) {
-      if (!running) return;
-      running = false;
-      clearInterval(chordTimer);
-      clearTimeout(sparkleTimer);
-      fadeTo(0, secs);
-    }
-
-    window.addEventListener("blur", () => {
-      setTimeout(() => {
-        if (document.activeElement && document.activeElement.tagName === "IFRAME" && running) {
-          pausedForSpotify = true;
-          stop(1.5);
-        }
-      }, 0);
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stop(0.5);
-      else if (soundOn) start();
-    });
-
-    return {
-      start,
-      stop,
-      clearSpotifyPause() {
-        pausedForSpotify = false;
+    if (ctx && gainNode) {
+      const now = ctx.currentTime;
+      gainNode.gain.cancelScheduledValues(now);
+      gainNode.gain.setValueAtTime(gainNode.gain.value, now);
+      gainNode.gain.linearRampToValueAtTime(target, now + secs);
+      if (onDone) {
+        stopTimer = setTimeout(onDone, secs * 1000 + 40);
       }
-    };
-  })();
+      return;
+    }
+
+    const startVol = bgAudio.volume;
+    const steps = Math.max(1, Math.round(secs * 25));
+    let step = 0;
+    fallbackFade = setInterval(() => {
+      step += 1;
+      const t = Math.min(1, step / steps);
+      bgAudio.volume = Math.max(0, Math.min(1, startVol + (target - startVol) * t));
+      if (t >= 1) {
+        clearInterval(fallbackFade);
+        if (onDone) onDone();
+      }
+    }, 40);
+  }
+
+  function startMusic() {
+    if (!soundOn || pausedForSpotify || document.hidden) return;
+    clearTimeout(stopTimer);
+    ensureGraph();
+    if (ctx && ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
+    if (!gainNode) {
+      bgAudio.volume = 0;
+    }
+    const playPromise = bgAudio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => {
+          if (!soundOn || pausedForSpotify || document.hidden) {
+            bgAudio.pause();
+            return;
+          }
+          fadeGain(TARGET_VOLUME, 1.8);
+        })
+        .catch(() => {});
+    } else {
+      fadeGain(TARGET_VOLUME, 1.8);
+    }
+  }
+
+  function stopMusic(secs = 0.7) {
+    if (bgAudio.paused) return;
+    fadeGain(0, secs, () => {
+      if (!soundOn || pausedForSpotify || document.hidden) {
+        bgAudio.pause();
+      }
+    });
+  }
+
+  function syncSoundButton(active, label, title) {
+    soundBtn.setAttribute("aria-pressed", String(active));
+    soundBtn.setAttribute(
+      "aria-label",
+      label || (active ? "Turn background music off" : "Turn background music on")
+    );
+    soundBtn.title = title || "Background music: " + (active ? "on" : "off");
+  }
 
   function setSound(on) {
     soundOn = on;
-    soundBtn.setAttribute("aria-pressed", String(on));
-    soundBtn.setAttribute("aria-label", on ? "Turn ambient sound off" : "Turn ambient sound on");
-    soundBtn.title = "Ambient sound: " + (on ? "on" : "off");
+    syncSoundButton(on);
     try {
       localStorage.setItem("sound", on ? "on" : "off");
     } catch (e) {}
     if (on) {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === "suspended") ctx.resume();
-      ambient.start();
+      startMusic();
     } else {
-      ambient.stop();
+      stopMusic(0.7);
     }
   }
 
-  setSound(soundOn);
+  window.addEventListener("blur", () => {
+    setTimeout(() => {
+      if (document.activeElement && document.activeElement.tagName === "IFRAME" && !bgAudio.paused) {
+        pausedForSpotify = true;
+        syncSoundButton(false, "Resume background music", "Background music: paused for Spotify");
+        stopMusic(0.8);
+      }
+    }, 0);
+  });
 
-  document.addEventListener(
-    "pointerdown",
-    () => {
-      if (soundOn && ctx && ctx.state === "suspended") ctx.resume();
-      if (soundOn) ambient.start();
-    },
-    { once: true }
-  );
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopMusic(0.4);
+    } else if (soundOn && !pausedForSpotify) {
+      startMusic();
+    }
+  });
+
+  // Sync button state on load; if user previously enabled music, start gently on first interaction
+  syncSoundButton(soundOn);
+
+  if (soundOn) {
+    document.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (soundOn && !e.target.closest(".sound-toggle")) startMusic();
+      },
+      { once: true }
+    );
+  }
 
   soundBtn.addEventListener("click", () => {
-    ambient.clearSpotifyPause();
+    if (pausedForSpotify) {
+      pausedForSpotify = false;
+      setSound(true);
+      return;
+    }
     setSound(!soundOn);
   });
 }
