@@ -346,143 +346,151 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
       <section id="writeups" aria-labelledby="heading-writeups">
         <h2 class="section-heading" id="heading-writeups">Writeups</h2>
 
-        <div class="writeups-intro">
-          <div class="writeups-intro-head">
-            <span class="status-pill"><span class="status-dot" aria-hidden="true"></span> Raijin CTF 2026 · 6 Live</span>
-            <span class="writeup-path">~/writeups/raijin-ctf-2026/</span>
-          </div>
-          <p class="writeups-lead">Markdown challenge walkthroughs from <strong>Raijin CTF 2026</strong> — each starts with a plain-English summary for non-technical readers before walking through exact commands, screenshots, and Python solver scripts. Every <code>.md</code> file is viewable rendered or raw as-is on the site.</p>
-          <div class="ai-disclosure ai-disclosure--compact" role="note" aria-label="Methodology and AI assistance disclosure">
-            <span class="ai-disclosure-tag">AI-Assisted Workflow</span>
-            <p>I led the triage, hands-on Kali Linux commands, and investigative pivots myself, using AI for <strong>automation, script writing, and deep technical analysis</strong>.</p>
-          </div>
-        </div>
+        <div class="writeup-folders">
+          <article class="writeup-folder" id="raijin-writeups">
+            <button type="button" class="folder-toggle" id="folder-raijin-btn" aria-expanded="false" aria-controls="folder-raijin">
+              <svg class="folder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.6 0 1.2.25 1.6.7L12 6h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Z"/></svg>
+              <span class="folder-info">
+                <strong class="folder-name">Raijin CTF 2026 Write-ups</strong>
+                <span class="folder-meta">6 challenges · Forensics, Hardware, Mobile, Pwn</span>
+              </span>
+              <span class="folder-path">~/writeups/raijin-ctf-2026/</span>
+              <svg class="folder-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="folder-body" id="folder-raijin" role="region" aria-labelledby="folder-raijin-btn" hidden>
+              <div class="ai-disclosure ai-disclosure--compact" role="note" aria-label="Methodology and AI assistance disclosure">
+                <span class="ai-disclosure-tag">AI-Assisted Workflow</span>
+                <p>I led the triage, hands-on Kali Linux commands, and investigative pivots myself, using AI for <strong>automation, script writing, and deep technical analysis</strong>.</p>
+              </div>
 
-        <div class="writeup-filters" role="tablist" aria-label="Filter writeups by category">
-          <button type="button" class="filter-tab" role="tab" aria-selected="true" data-writeup-filter="all">All (6)</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="forensics">Forensics (2)</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="hardware">Hardware (1)</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="mobile">Mobile (2)</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="pwn">Pwn (1)</button>
-        </div>
+            <div class="writeup-filters" role="tablist" aria-label="Filter writeups by category">
+              <button type="button" class="filter-tab" role="tab" aria-selected="true" data-writeup-filter="all">All (6)</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="forensics">Forensics (2)</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="hardware">Hardware (1)</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="mobile">Mobile (2)</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="pwn">Pwn (1)</button>
+            </div>
 
-        <div class="writeup-grid" id="writeup-grid">
-          <article class="writeup-card" data-category="forensics">
-            <div class="writeup-card-top">
-              <span class="writeup-cat">Forensics</span>
-              <span class="writeup-pts">200 pts · Dec 2026</span>
-            </div>
-            <h3><a href="writeups/index.html?post=last-shift-at-the-chrome-shrine">Last Shift at the Chrome Shrine</a></h3>
-            <p>Uncovered a hidden poem inside raw USB keyboard traffic where 5 simultaneous keys encoded binary data, then read the first letter of each line to extract the flag.</p>
-            <ul class="tags">
-              <li>USB HID PCAP</li>
-              <li>Differential XOR</li>
-              <li>solve.py</li>
-            </ul>
-            <div class="writeup-card-actions">
-              <a class="btn btn--primary btn--sm" href="writeups/index.html?post=last-shift-at-the-chrome-shrine">Read write-up →</a>
-              <a class="btn btn--secondary btn--sm" href="writeups/index.html?post=last-shift-at-the-chrome-shrine&amp;view=raw">Raw .md</a>
-            </div>
-          </article>
+            <div class="writeup-grid" id="writeup-grid">
+              <article class="writeup-card" data-category="forensics">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Forensics</span>
+                  <span class="writeup-pts">200 pts · Dec 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?post=last-shift-at-the-chrome-shrine">Last Shift at the Chrome Shrine</a></h3>
+                <p>Uncovered a hidden poem inside raw USB keyboard traffic where 5 simultaneous keys encoded binary data, then read the first letter of each line to extract the flag.</p>
+                <ul class="tags">
+                  <li>USB HID PCAP</li>
+                  <li>Differential XOR</li>
+                  <li>solve.py</li>
+                </ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?post=last-shift-at-the-chrome-shrine">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?post=last-shift-at-the-chrome-shrine&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
 
-          <article class="writeup-card writeup-card--featured" data-category="forensics">
-            <div class="writeup-card-top">
-              <span class="writeup-cat">Forensics</span>
-              <span class="writeup-pts">200 pts · Dec 2026</span>
-            </div>
-            <h3><a href="writeups/index.html?post=dead-air">Dead Air</a></h3>
-            <p>Carved a password-protected ZIP appended past a PNG in noisy corporate traffic, then split a stereo MP3 into Right-ear Morse code and a Left-ear SSTV audio QR code.</p>
-            <div class="writeup-thumbs" aria-label="Dead Air visual artifacts">
-              <a class="writeup-thumb" href="writeups/index.html?post=dead-air" aria-label="Open Dead Air write-up showing stereo spectrogram screenshot">
-                <img src="writeups/raijin-ctf-2026/forensics/02-dead-air/img/spec.jpg" alt="Stereo spectrogram showing Left-channel SSTV scanlines and Right-channel Morse code" loading="lazy" decoding="async">
-                <span>Spectrogram</span>
-              </a>
-              <a class="writeup-thumb" href="writeups/index.html?post=dead-air" aria-label="Open Dead Air write-up showing decoded SSTV QR code screenshot">
-                <img src="writeups/raijin-ctf-2026/forensics/02-dead-air/img/sstv.jpg" alt="Decoded Robot 36 SSTV image revealing a QR code" loading="lazy" decoding="async">
-                <span>SSTV QR</span>
-              </a>
-            </div>
-            <ul class="tags">
-              <li>PCAP + PNG Carving</li>
-              <li>SSTV &amp; Morse</li>
-              <li>2 Screenshots</li>
-              <li>solve.py</li>
-            </ul>
-            <div class="writeup-card-actions">
-              <a class="btn btn--primary btn--sm" href="writeups/index.html?post=dead-air">Read write-up →</a>
-              <a class="btn btn--secondary btn--sm" href="writeups/index.html?post=dead-air&amp;view=raw">Raw .md</a>
-            </div>
-          </article>
+              <article class="writeup-card writeup-card--featured" data-category="forensics">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Forensics</span>
+                  <span class="writeup-pts">200 pts · Dec 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?post=dead-air">Dead Air</a></h3>
+                <p>Carved a password-protected ZIP appended past a PNG in noisy corporate traffic, then split a stereo MP3 into Right-ear Morse code and a Left-ear SSTV audio QR code.</p>
+                <div class="writeup-thumbs" aria-label="Dead Air visual artifacts">
+                  <a class="writeup-thumb" href="writeups/index.html?post=dead-air" aria-label="Open Dead Air write-up showing stereo spectrogram screenshot">
+                    <img src="writeups/raijin-ctf-2026/forensics/02-dead-air/img/spec.jpg" alt="Stereo spectrogram showing Left-channel SSTV scanlines and Right-channel Morse code" loading="lazy" decoding="async">
+                    <span>Spectrogram</span>
+                  </a>
+                  <a class="writeup-thumb" href="writeups/index.html?post=dead-air" aria-label="Open Dead Air write-up showing decoded SSTV QR code screenshot">
+                    <img src="writeups/raijin-ctf-2026/forensics/02-dead-air/img/sstv.jpg" alt="Decoded Robot 36 SSTV image revealing a QR code" loading="lazy" decoding="async">
+                    <span>SSTV QR</span>
+                  </a>
+                </div>
+                <ul class="tags">
+                  <li>PCAP + PNG Carving</li>
+                  <li>SSTV &amp; Morse</li>
+                  <li>2 Screenshots</li>
+                  <li>solve.py</li>
+                </ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?post=dead-air">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?post=dead-air&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
 
-          <article class="writeup-card" data-category="hardware">
-            <div class="writeup-card-top">
-              <span class="writeup-cat">Hardware · Insane</span>
-              <span class="writeup-pts">200 pts · Dec 2026</span>
-            </div>
-            <h3><a href="writeups/index.html?post=fault-line">Fault Line</a></h3>
-            <p>Built a custom 16-bit disassembler and logic-capture parser to calculate the exact CPU cycle (251) needed to voltage-glitch a microcontroller into an unlocked vault shell.</p>
-            <ul class="tags">
-              <li>Voltage Glitching</li>
-              <li>Custom ISA</li>
-              <li>2 Python Tools</li>
-            </ul>
-            <div class="writeup-card-actions">
-              <a class="btn btn--primary btn--sm" href="writeups/index.html?post=fault-line">Read write-up →</a>
-              <a class="btn btn--secondary btn--sm" href="writeups/index.html?post=fault-line&amp;view=raw">Raw .md</a>
-            </div>
-          </article>
+              <article class="writeup-card" data-category="hardware">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Hardware · Insane</span>
+                  <span class="writeup-pts">200 pts · Dec 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?post=fault-line">Fault Line</a></h3>
+                <p>Built a custom 16-bit disassembler and logic-capture parser to calculate the exact CPU cycle (251) needed to voltage-glitch a microcontroller into an unlocked vault shell.</p>
+                <ul class="tags">
+                  <li>Voltage Glitching</li>
+                  <li>Custom ISA</li>
+                  <li>2 Python Tools</li>
+                </ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?post=fault-line">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?post=fault-line&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
 
-          <article class="writeup-card" data-category="mobile">
-            <div class="writeup-card-top">
-              <span class="writeup-cat">Mobile · Medium</span>
-              <span class="writeup-pts">200 pts · Dec 2026</span>
-            </div>
-            <h3><a href="writeups/index.html?post=wick">Wick</a></h3>
-            <p>Pulled an Android app's signing certificate straight from its APK to unlock a custom mini-computer, then ran all 627 instructions backward to recover the passphrase.</p>
-            <ul class="tags">
-              <li>Android RE</li>
-              <li>Reverse VM</li>
-              <li>solve.py</li>
-            </ul>
-            <div class="writeup-card-actions">
-              <a class="btn btn--primary btn--sm" href="writeups/index.html?post=wick">Read write-up →</a>
-              <a class="btn btn--secondary btn--sm" href="writeups/index.html?post=wick&amp;view=raw">Raw .md</a>
-            </div>
-          </article>
+              <article class="writeup-card" data-category="mobile">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Mobile · Medium</span>
+                  <span class="writeup-pts">200 pts · Dec 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?post=wick">Wick</a></h3>
+                <p>Pulled an Android app's signing certificate straight from its APK to unlock a custom mini-computer, then ran all 627 instructions backward to recover the passphrase.</p>
+                <ul class="tags">
+                  <li>Android RE</li>
+                  <li>Reverse VM</li>
+                  <li>solve.py</li>
+                </ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?post=wick">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?post=wick&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
 
-          <article class="writeup-card" data-category="mobile">
-            <div class="writeup-card-top">
-              <span class="writeup-cat">Mobile · Medium</span>
-              <span class="writeup-pts">200 pts · Dec 2026</span>
-            </div>
-            <h3><a href="writeups/index.html?post=hidden-door">Hidden Door</a></h3>
-            <p>Discovered an Android app's secret knocks and deep-link gates were purely client-side theater, then registered a fresh HMAC key directly against the server API in Python.</p>
-            <ul class="tags">
-              <li>Android APK</li>
-              <li>HMAC API Bypass</li>
-              <li>solve.py</li>
-            </ul>
-            <div class="writeup-card-actions">
-              <a class="btn btn--primary btn--sm" href="writeups/index.html?post=hidden-door">Read write-up →</a>
-              <a class="btn btn--secondary btn--sm" href="writeups/index.html?post=hidden-door&amp;view=raw">Raw .md</a>
-            </div>
-          </article>
+              <article class="writeup-card" data-category="mobile">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Mobile · Medium</span>
+                  <span class="writeup-pts">200 pts · Dec 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?post=hidden-door">Hidden Door</a></h3>
+                <p>Discovered an Android app's secret knocks and deep-link gates were purely client-side theater, then registered a fresh HMAC key directly against the server API in Python.</p>
+                <ul class="tags">
+                  <li>Android APK</li>
+                  <li>HMAC API Bypass</li>
+                  <li>solve.py</li>
+                </ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?post=hidden-door">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?post=hidden-door&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
 
-          <article class="writeup-card" data-category="pwn">
-            <div class="writeup-card-top">
-              <span class="writeup-cat">Pwn · Easy</span>
-              <span class="writeup-pts">100 pts · Dec 2026</span>
+              <article class="writeup-card" data-category="pwn">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Pwn · Easy</span>
+                  <span class="writeup-pts">100 pts · Dec 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?post=jeepney-dispatch">Jeepney Dispatch</a></h3>
+                <p>Overflowed a 64-byte memo buffer in a Linux binary to redirect execution to a hidden admin override function, fixing a 64-bit glibc stack-alignment crash along the way.</p>
+                <ul class="tags">
+                  <li>Buffer Overflow</li>
+                  <li>ret2win</li>
+                  <li>solve.py</li>
+                </ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?post=jeepney-dispatch">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?post=jeepney-dispatch&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
             </div>
-            <h3><a href="writeups/index.html?post=jeepney-dispatch">Jeepney Dispatch</a></h3>
-            <p>Overflowed a 64-byte memo buffer in a Linux binary to redirect execution to a hidden admin override function, fixing a 64-bit glibc stack-alignment crash along the way.</p>
-            <ul class="tags">
-              <li>Buffer Overflow</li>
-              <li>ret2win</li>
-              <li>solve.py</li>
-            </ul>
-            <div class="writeup-card-actions">
-              <a class="btn btn--primary btn--sm" href="writeups/index.html?post=jeepney-dispatch">Read write-up →</a>
-              <a class="btn btn--secondary btn--sm" href="writeups/index.html?post=jeepney-dispatch&amp;view=raw">Raw .md</a>
             </div>
           </article>
         </div>

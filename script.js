@@ -685,3 +685,22 @@ if (writeupFilterTabs.length && writeupCards.length) {
     });
   });
 }
+
+
+// Writeups folder: open/close, and auto-open when linked via #raijin-writeups
+const folderToggle = document.getElementById("folder-raijin-btn");
+const folderBody = document.getElementById("folder-raijin");
+if (folderToggle && folderBody) {
+  function setFolder(open) {
+    folderToggle.setAttribute("aria-expanded", String(open));
+    folderBody.hidden = !open;
+  }
+  folderToggle.addEventListener("click", () => setFolder(folderBody.hidden));
+  if (location.hash === "#raijin-writeups") {
+    setFolder(true);
+    document.getElementById("raijin-writeups").scrollIntoView();
+  }
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#raijin-writeups") setFolder(true);
+  });
+}
