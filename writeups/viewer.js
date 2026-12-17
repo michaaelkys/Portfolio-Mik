@@ -1,10 +1,12 @@
 "use strict";
 
 const WRITEUPS = [
+
   {
     slug: "last-shift-at-the-chrome-shrine",
     num: "01",
     title: "Last Shift at the Chrome Shrine",
+    event: "raijin",
     category: "Forensics",
     difficulty: null,
     points: 200,
@@ -19,6 +21,7 @@ const WRITEUPS = [
     slug: "dead-air",
     num: "02",
     title: "Dead Air",
+    event: "raijin",
     category: "Forensics",
     difficulty: null,
     points: 200,
@@ -35,6 +38,7 @@ const WRITEUPS = [
     slug: "fault-line",
     num: "03",
     title: "Fault Line",
+    event: "raijin",
     category: "Hardware",
     difficulty: "Insane",
     points: 200,
@@ -50,6 +54,7 @@ const WRITEUPS = [
     slug: "wick",
     num: "04",
     title: "Wick",
+    event: "raijin",
     category: "Mobile",
     difficulty: "Medium",
     points: 200,
@@ -64,6 +69,7 @@ const WRITEUPS = [
     slug: "hidden-door",
     num: "05",
     title: "Hidden Door",
+    event: "raijin",
     category: "Mobile",
     difficulty: "Medium",
     points: 200,
@@ -78,6 +84,7 @@ const WRITEUPS = [
     slug: "jeepney-dispatch",
     num: "06",
     title: "Jeepney Dispatch",
+    event: "raijin",
     category: "Pwn",
     difficulty: "Easy",
     points: 100,
@@ -88,7 +95,218 @@ const WRITEUPS = [
       { label: "solve.py", path: "solve.py", type: "code", desc: "Pure-socket ret2win + stack alignment exploit" }
     ]
   }
+  ,
+  {
+    slug: "gatekeeper",
+    event: "unit7000",
+    num: "01",
+    title: "Gatekeeper",
+    category: "Boot2Root",
+    difficulty: "Medium",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/boot2root/gatekeeper/",
+    md: "unit7000-ctf/boot2root/gatekeeper/gatekeeper.md",
+    assets: [
+      { label: "solve.py", path: "solve.py", type: "code", desc: "Solver script" }
+    ]
+  },
+  {
+    slug: "phalanx-cipher",
+    event: "unit7000",
+    num: "02",
+    title: "Phalanx Cipher",
+    category: "Crypto",
+    difficulty: "Easy",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/cryptography/phalanx-cipher/",
+    md: "unit7000-ctf/cryptography/phalanx-cipher/phalanx-cipher.md",
+    assets: []
+  },
+  {
+    slug: "whispers-in-the-wire",
+    event: "unit7000",
+    num: "03",
+    title: "Whispers in the Wire",
+    category: "Forensics",
+    difficulty: "Hard",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/forensics/whispers-in-the-wire/",
+    md: "unit7000-ctf/forensics/whispers-in-the-wire/whispers-in-the-wire.md",
+    assets: [
+      { label: "solve.py", path: "solve.py", type: "code", desc: "Solver script" }
+    ]
+  },
+  {
+    slug: "shield-metadata",
+    event: "unit7000",
+    num: "04",
+    title: "Shield Metadata",
+    category: "Forensics",
+    difficulty: "Easy",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/forensics/shield-metadata/",
+    md: "unit7000-ctf/forensics/shield-metadata/shield-metadata.md",
+    assets: [
+      { label: "01-shield.png", path: "img/01-shield.png", type: "image", desc: "The shield image" }
+    ]
+  },
+  {
+    slug: "hextravaganza",
+    event: "unit7000",
+    num: "05",
+    title: "HEXtravaganza",
+    category: "Forensics",
+    difficulty: "Easy",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/forensics/hextravaganza/",
+    md: "unit7000-ctf/forensics/hextravaganza/hextravaganza.md",
+    assets: [
+      { label: "solve.py", path: "solve.py", type: "code", desc: "Solver script" }
+    ]
+  },
+  {
+    slug: "field-notebook",
+    event: "unit7000",
+    num: "06",
+    title: "Field Notebook",
+    category: "OSINT",
+    difficulty: "Hard",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/osint/field-notebook/",
+    md: "unit7000-ctf/osint/field-notebook/field-notebook.md",
+    assets: [
+      { label: "solve.py", path: "solve.py", type: "code", desc: "Solver script" }
+    ]
+  },
+  {
+    slug: "cards-are-for-nerds",
+    event: "unit7000",
+    num: "07",
+    title: "Cards are for Nerds",
+    category: "OSINT",
+    difficulty: "Medium",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/osint/cards-are-for-nerds/",
+    md: "unit7000-ctf/osint/cards-are-for-nerds/cards-are-for-nerds.md",
+    assets: []
+  },
+  {
+    slug: "new-business-venture",
+    event: "unit7000",
+    num: "08",
+    title: "New Business Venture",
+    category: "OSINT",
+    difficulty: "Medium",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/osint/new-business-venture/",
+    md: "unit7000-ctf/osint/new-business-venture/new-business-venture.md",
+    assets: []
+  },
+  {
+    slug: "thefounder",
+    event: "unit7000",
+    num: "09",
+    title: "TheFounder",
+    category: "OSINT",
+    difficulty: "Easy",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/osint/thefounder/",
+    md: "unit7000-ctf/osint/thefounder/thefounder.md",
+    assets: []
+  },
+  {
+    slug: "to-print-or-not-to-print",
+    event: "unit7000",
+    num: "10",
+    title: "To Print or Not to Print",
+    category: "Reversing",
+    difficulty: "Easy",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/reversing/to-print-or-not-to-print/",
+    md: "unit7000-ctf/reversing/to-print-or-not-to-print/to-print-or-not-to-print.md",
+    assets: [
+      { label: "solve.py", path: "solve.py", type: "code", desc: "Solver script" }
+    ]
+  },
+  {
+    slug: "fort-pilar-archive",
+    event: "unit7000",
+    num: "11",
+    title: "Fort Pilar Archive",
+    category: "Web",
+    difficulty: "Easy",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/web/fort-pilar-archive/",
+    md: "unit7000-ctf/web/fort-pilar-archive/fort-pilar-archive.md",
+    assets: [
+      { label: "solve.py", path: "solve.py", type: "code", desc: "Solver script" }
+    ]
+  },
+  {
+    slug: "roster-leak",
+    event: "unit7000",
+    num: "12",
+    title: "Roster Leak",
+    category: "Web",
+    difficulty: "Easy",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/web/roster-leak/",
+    md: "unit7000-ctf/web/roster-leak/roster-leak.md",
+    assets: [
+      { label: "solve.js", path: "solve.js", type: "code", desc: "Solver script" }
+    ]
+  },
+  {
+    slug: "vinta-dispatch",
+    event: "unit7000",
+    num: "13",
+    title: "Vinta Dispatch",
+    category: "Web",
+    difficulty: "Easy",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/web/vinta-dispatch/",
+    md: "unit7000-ctf/web/vinta-dispatch/vinta-dispatch.md",
+    assets: [
+      { label: "solve.js", path: "solve.js", type: "code", desc: "Solver script" }
+    ]
+  },
+  {
+    slug: "shield-wall",
+    event: "unit7000",
+    num: "14",
+    title: "Shield Wall",
+    category: "Web",
+    difficulty: "Medium",
+    points: null,
+    date: "2026-11-29",
+    dir: "unit7000-ctf/web/shield-wall/",
+    md: "unit7000-ctf/web/shield-wall/shield-wall.md",
+    assets: [
+      { label: "solve.py", path: "solve.py", type: "code", desc: "Solver script" }
+    ]
+  }
 ];
+
+const EVENTS = {
+  raijin: { name: "Raijin CTF 2026", path: "~/writeups/raijin-ctf-2026/" },
+  unit7000: { name: "UNIT7000 CTF", path: "~/writeups/unit7000-ctf/" }
+};
+const EVENT_PARAM = new URLSearchParams(window.location.search).get("event");
+let currentEvent = EVENTS[EVENT_PARAM] ? EVENT_PARAM : "raijin";
+const inEvent = () => WRITEUPS.filter((w) => w.event === currentEvent);
 
 const toastEl = document.getElementById("status-toast");
 const pillsEl = document.getElementById("writeup-pills");
@@ -565,10 +783,10 @@ function closeImageLightbox() {
 // =========================================================
 function buildPills() {
   pillsEl.textContent = "";
-  WRITEUPS.forEach((w) => {
+  inEvent().forEach((w) => {
     const a = document.createElement("a");
     a.className = "reader-pill";
-    a.href = "?post=" + encodeURIComponent(w.slug);
+    a.href = "?event=" + w.event + "&post=" + encodeURIComponent(w.slug);
     a.dataset.slug = w.slug;
     a.setAttribute("role", "listitem");
 
@@ -609,7 +827,7 @@ function renderAssetsBar(w) {
 
     const badge = document.createElement("span");
     badge.className = "asset-chip-kind";
-    badge.textContent = asset.type === "image" ? "IMG" : "PY";
+    badge.textContent = asset.type === "image" ? "IMG" : (asset.label.split(".").pop() || "code").toUpperCase();
 
     const lbl = document.createElement("span");
     lbl.textContent = asset.label;
@@ -629,10 +847,11 @@ function renderAssetsBar(w) {
 }
 
 function updatePager(index) {
+  const list = inEvent();
   if (index > 0) {
-    const prev = WRITEUPS[index - 1];
+    const prev = list[index - 1];
     pagerPrev.hidden = false;
-    pagerPrev.href = "?post=" + encodeURIComponent(prev.slug);
+    pagerPrev.href = "?event=" + prev.event + "&post=" + encodeURIComponent(prev.slug);
     pagerPrevTitle.textContent = prev.title + " (" + prev.category + ")";
     pagerPrev.onclick = (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -643,10 +862,10 @@ function updatePager(index) {
     pagerPrev.hidden = true;
   }
 
-  if (index < WRITEUPS.length - 1) {
-    const next = WRITEUPS[index + 1];
+  if (index < list.length - 1) {
+    const next = list[index + 1];
     pagerNext.hidden = false;
-    pagerNext.href = "?post=" + encodeURIComponent(next.slug);
+    pagerNext.href = "?event=" + next.event + "&post=" + encodeURIComponent(next.slug);
     pagerNextTitle.textContent = next.title + " (" + next.category + ")";
     pagerNext.onclick = (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -660,19 +879,21 @@ function updatePager(index) {
 
 async function loadWriteup(slug, pushHistory) {
   const seq = ++loadSeq;
-  const idx = Math.max(0, WRITEUPS.findIndex((w) => w.slug === slug));
-  const w = WRITEUPS[idx];
+  const list = inEvent();
+  const idx = Math.max(0, list.findIndex((w) => w.slug === slug));
+  const w = list[idx];
   currentWriteup = w;
 
   if (pushHistory) {
     const url = new URL(window.location.href);
+    url.searchParams.set("event", w.event);
     url.searchParams.set("post", w.slug);
     history.pushState({ slug: w.slug }, "", url.toString());
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  document.title = w.title + " (" + w.category + ") · Raijin CTF 2026 | Mik";
-  activeMdPathEl.textContent = "~/" + w.md;
+  document.title = w.title + " (" + w.category + ") · " + EVENTS[w.event].name + " | Mik";
+  activeMdPathEl.textContent = "~/writeups/" + w.md;
   openRawLink.href = w.md;
 
   pillsEl.querySelectorAll(".reader-pill").forEach((pill) => {
@@ -737,12 +958,19 @@ document.addEventListener("keydown", (e) => {
 
 window.addEventListener("popstate", () => {
   const params = new URLSearchParams(window.location.search);
-  loadWriteup(params.get("post") || WRITEUPS[0].slug, false);
+  loadWriteup(params.get("post") || inEvent()[0].slug, false);
 });
 
 // Initialize
+const evInfo = EVENTS[currentEvent];
+const evLbl = document.getElementById("event-lbl");
+const evPill = document.getElementById("event-pill");
+const evBack = document.getElementById("back-link");
+if (evLbl) evLbl.textContent = evInfo.name + " \u00b7 " + inEvent().length + " Write-ups";
+if (evPill) evPill.textContent = evInfo.name;
+if (evBack) evBack.href = "../index.html#" + (currentEvent === "unit7000" ? "unit7000-writeups" : "raijin-writeups");
 buildPills();
 const initialParams = new URLSearchParams(window.location.search);
 if (initialParams.get("view") === "raw") setMode("raw");
 else setMode("rendered");
-loadWriteup(initialParams.get("post") || WRITEUPS[0].slug, false);
+loadWriteup(initialParams.get("post") || inEvent()[0].slug, false);

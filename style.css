@@ -3295,3 +3295,6 @@ img {
 .folder-body > .ai-disclosure { margin: 18px 0; }
 @media (max-width: 640px) { .folder-path { display: none; } .folder-toggle { padding: 16px; } .folder-body { padding: 4px 14px 16px; } }
 @media (prefers-reduced-motion: reduce) { .folder-chevron { transition: none; } }
+
+.folder-note { margin: 18px 0 14px; font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+.writeup-folder + .writeup-folder { margin-top: 0; }

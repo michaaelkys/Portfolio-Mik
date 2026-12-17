@@ -658,49 +658,43 @@ if (lightbox) {
   }
 }
 
-// Writeups category filter tabs on homepage
-const writeupFilterTabs = [...document.querySelectorAll("[data-writeup-filter]")];
-const writeupCards = [...document.querySelectorAll("#writeup-grid .writeup-card")];
+// Writeups folders: per-folder category filters, open/close, and deep links
+document.querySelectorAll(".writeup-folder").forEach((folder) => {
+  const toggle = folder.querySelector(".folder-toggle");
+  const body = folder.querySelector(".folder-body");
+  if (!toggle || !body) return;
 
-if (writeupFilterTabs.length && writeupCards.length) {
-  function applyWriteupFilter(cat) {
-    writeupFilterTabs.forEach((tab) => {
-      const selected = tab.dataset.writeupFilter === cat;
-      tab.setAttribute("aria-selected", String(selected));
-    });
-    writeupCards.forEach((card) => {
-      const visible = cat === "all" || card.dataset.category === cat;
-      card.hidden = !visible;
-    });
-  }
+  const setFolder = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    body.hidden = !open;
+  };
+  toggle.addEventListener("click", () => setFolder(body.hidden));
 
-  writeupFilterTabs.forEach((tab, idx) => {
-    tab.addEventListener("click", () => applyWriteupFilter(tab.dataset.writeupFilter));
+  const tabs = [...body.querySelectorAll("[data-writeup-filter]")];
+  const cards = [...body.querySelectorAll(".writeup-card")];
+  const applyFilter = (cat) => {
+    tabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.writeupFilter === cat)));
+    cards.forEach((card) => {
+      card.hidden = !(cat === "all" || card.dataset.category === cat);
+    });
+  };
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => applyFilter(tab.dataset.writeupFilter));
     tab.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       e.preventDefault();
-      const next = (idx + (e.key === "ArrowRight" ? 1 : -1) + writeupFilterTabs.length) % writeupFilterTabs.length;
-      writeupFilterTabs[next].focus();
-      applyWriteupFilter(writeupFilterTabs[next].dataset.writeupFilter);
+      const next = (idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[next].focus();
+      applyFilter(tabs[next].dataset.writeupFilter);
     });
   });
-}
 
-
-// Writeups folder: open/close, and auto-open when linked via #raijin-writeups
-const folderToggle = document.getElementById("folder-raijin-btn");
-const folderBody = document.getElementById("folder-raijin");
-if (folderToggle && folderBody) {
-  function setFolder(open) {
-    folderToggle.setAttribute("aria-expanded", String(open));
-    folderBody.hidden = !open;
-  }
-  folderToggle.addEventListener("click", () => setFolder(folderBody.hidden));
-  if (location.hash === "#raijin-writeups") {
-    setFolder(true);
-    document.getElementById("raijin-writeups").scrollIntoView();
-  }
-  window.addEventListener("hashchange", () => {
-    if (location.hash === "#raijin-writeups") setFolder(true);
-  });
-}
+  const openIfLinked = () => {
+    if (location.hash === "#" + folder.id) {
+      setFolder(true);
+      folder.scrollIntoView();
+    }
+  };
+  openIfLinked();
+  window.addEventListener("hashchange", openIfLinked);
+});

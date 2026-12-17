@@ -371,7 +371,7 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
               <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="pwn">Pwn (1)</button>
             </div>
 
-            <div class="writeup-grid" id="writeup-grid">
+            <div class="writeup-grid">
               <article class="writeup-card" data-category="forensics">
                 <div class="writeup-card-top">
                   <span class="writeup-cat">Forensics</span>
@@ -491,6 +491,213 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
                 </div>
               </article>
             </div>
+            </div>
+          </article>
+          <article class="writeup-folder" id="unit7000-writeups">
+            <button type="button" class="folder-toggle" id="folder-unit7000-btn" aria-expanded="false" aria-controls="folder-unit7000">
+              <svg class="folder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.6 0 1.2.25 1.6.7L12 6h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Z"/></svg>
+              <span class="folder-info">
+                <strong class="folder-name">UNIT7000 CTF Write-ups</strong>
+                <span class="folder-meta">14 challenges · Web, OSINT, Forensics, Crypto, Reversing, Boot2Root</span>
+              </span>
+              <span class="folder-path">~/writeups/unit7000-ctf/</span>
+              <svg class="folder-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="folder-body" id="folder-unit7000" role="region" aria-labelledby="folder-unit7000-btn" hidden>
+              <p class="folder-note">Every write-up starts with a short plain-English summary, so you don't need a technical background to follow along.</p>
+              <div class="writeup-filters" role="tablist" aria-label="Filter UNIT7000 write-ups by category">
+                <button type="button" class="filter-tab" role="tab" aria-selected="true" data-writeup-filter="all">All (14)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="web">Web (4)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="osint">OSINT (4)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="forensics">Forensics (3)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="boot2root">Boot2Root (1)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="cryptography">Crypto (1)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="reversing">Reversing (1)</button>
+              </div>
+              <div class="writeup-grid">
+              <article class="writeup-card" data-category="boot2root">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Boot2Root · Medium</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=gatekeeper">Gatekeeper</a></h3>
+                <p>A server offered a tool that pinged other computers for you. It tried to block dangerous input, but it forgot a couple of ways to sneak in an extra command, so I could make the server run a command of my own and read a private file. The lesson: blocking a short list of known-bad inputs is not real protection.</p>
+                <ul class="tags"><li>Command injection</li><li>Filter gaps</li><li>solve.py</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=gatekeeper">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=gatekeeper&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="cryptography">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Crypto · Easy</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=phalanx-cipher">Phalanx Cipher</a></h3>
+                <p>A short message had been scrambled using a very short repeating password. Every flag in this event starts with the same three characters, so I could work backwards from that to the password and unscramble the whole message.</p>
+                <ul class="tags"><li>XOR cipher</li><li>Known prefix</li><li>CyberChef</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=phalanx-cipher">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=phalanx-cipher&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="forensics">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Forensics · Hard</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=whispers-in-the-wire">Whispers in the Wire</a></h3>
+                <p>Someone had quietly smuggled data out of a company network by hiding it inside ordinary-looking internet address lookups. I went through a recording of the network traffic, spotted the odd lookups, ignored a fake decoy message, and pieced the real hidden message back together.</p>
+                <ul class="tags"><li>Network capture</li><li>DNS data theft</li><li>solve.py</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=whispers-in-the-wire">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=whispers-in-the-wire&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="forensics">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Forensics · Easy</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=shield-metadata">Shield Metadata</a></h3>
+                <p>A picture looked completely plain, but files carry hidden information labels (called metadata) such as author and comments. The answer was sitting in one of those labels in lightly disguised form.</p>
+                <ul class="tags"><li>Image metadata</li><li>Base64</li><li>exiftool</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=shield-metadata">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=shield-metadata&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="forensics">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Forensics · Easy</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=hextravaganza">HEXtravaganza</a></h3>
+                <p>A zip file claimed to be password-protected even though no password had ever been set. One switch inside the file wrongly said it was locked. Switching it off opened the file with no password at all.</p>
+                <ul class="tags"><li>ZIP structure</li><li>Hex editing</li><li>solve.py</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=hextravaganza">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=hextravaganza&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="osint">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">OSINT · Hard</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=field-notebook">Field Notebook</a></h3>
+                <p>Six lines of coordinates, each written in a different map format, each pointing to a city in the Philippines. I decoded them all, took the first letter of each city to spell a word meaning hidden, then worked out which famous place carries that name.</p>
+                <ul class="tags"><li>Map coordinates</li><li>6 formats</li><li>solve.py</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=field-notebook">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=field-notebook&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="osint">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">OSINT · Medium</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=cards-are-for-nerds">Cards are for Nerds</a></h3>
+                <p>Ten cropped pictures of trading cards from the game Magic: The Gathering. I identified each card, and the first letters of their names spelled out the answer.</p>
+                <ul class="tags"><li>Card lookup</li><li>Reverse image search</li><li>10 screenshots</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=cards-are-for-nerds">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=cards-are-for-nerds&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="osint">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">OSINT · Medium</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=new-business-venture">New Business Venture</a></h3>
+                <p>Starting from one photo of a roadside food stall with its location data removed, I worked out which town it was in and found a vehicle dealer&#x27;s public phone number there, using only information anyone can look up.</p>
+                <ul class="tags"><li>Geolocation</li><li>Photo clues</li><li>Public search</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=new-business-venture">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=new-business-venture&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="osint">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">OSINT · Easy</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=thefounder">TheFounder</a></h3>
+                <p>A riddle pointed to the event founder&#x27;s personal website. I followed their public username to a GitHub-hosted page that looks like a computer terminal and found the hidden file there. Its flag uses a different prefix from the rest of the event.</p>
+                <ul class="tags"><li>Username trail</li><li>GitHub Pages</li><li>Terminal site</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=thefounder">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=thefounder&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="reversing">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Reversing · Easy</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=to-print-or-not-to-print">To Print or Not to Print</a></h3>
+                <p>A text file that reads like a Shakespeare play is actually a computer program written in a joke programming language. The flowery comparisons are arithmetic, and the resulting numbers turn into letters. I worked out the rules and wrote a small helper to spell out the message.</p>
+                <ul class="tags"><li>Shakespeare language</li><li>Arithmetic</li><li>solve.py</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=to-print-or-not-to-print">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=to-print-or-not-to-print&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="web">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Web · Easy</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=fort-pilar-archive">Fort Pilar Archive</a></h3>
+                <p>A website let visitors read documents from one folder and tried to stop them leaving it. The guard only cleaned up its blocked pattern once, so a differently written version slipped through and let me read a file outside the folder.</p>
+                <ul class="tags"><li>Path filter</li><li>Web request</li><li>solve.py</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=fort-pilar-archive">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=fort-pilar-archive&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="web">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Web · Easy</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=roster-leak">Roster Leak</a></h3>
+                <p>A site showed each user only their own record, but the number identifying that record could be changed. Changing it revealed other people&#x27;s records, including the one holding the secret.</p>
+                <ul class="tags"><li>IDOR</li><li>Browser console</li><li>solve.js</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=roster-leak">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=roster-leak&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="web">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Web · Easy</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=vinta-dispatch">Vinta Dispatch</a></h3>
+                <p>A shipping board showed secret orders only to captains, but the web page itself told the server which role the visitor had. Claiming to be a captain was enough.</p>
+                <ul class="tags"><li>Client trust</li><li>HTTP header</li><li>solve.js</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=vinta-dispatch">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=vinta-dispatch&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              <article class="writeup-card" data-category="web">
+                <div class="writeup-card-top">
+                  <span class="writeup-cat">Web · Medium</span>
+                  <span class="writeup-pts">Nov 2026</span>
+                </div>
+                <h3><a href="writeups/index.html?event=unit7000&amp;post=shield-wall">Shield Wall</a></h3>
+                <p>A site used a signed digital ID card to decide who was the commander. Its signature check was skipped when the signature was left empty, so an edited card with no signature was accepted.</p>
+                <ul class="tags"><li>Session cookie</li><li>Signature check</li><li>solve.py</li></ul>
+                <div class="writeup-card-actions">
+                  <a class="btn btn--primary btn--sm" href="writeups/index.html?event=unit7000&amp;post=shield-wall">Read write-up →</a>
+                  <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=unit7000&amp;post=shield-wall&amp;view=raw">Raw .md</a>
+                </div>
+              </article>
+              </div>
             </div>
           </article>
         </div>
