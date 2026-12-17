@@ -657,3 +657,31 @@ if (lightbox) {
     );
   }
 }
+
+// Writeups category filter tabs on homepage
+const writeupFilterTabs = [...document.querySelectorAll("[data-writeup-filter]")];
+const writeupCards = [...document.querySelectorAll("#writeup-grid .writeup-card")];
+
+if (writeupFilterTabs.length && writeupCards.length) {
+  function applyWriteupFilter(cat) {
+    writeupFilterTabs.forEach((tab) => {
+      const selected = tab.dataset.writeupFilter === cat;
+      tab.setAttribute("aria-selected", String(selected));
+    });
+    writeupCards.forEach((card) => {
+      const visible = cat === "all" || card.dataset.category === cat;
+      card.hidden = !visible;
+    });
+  }
+
+  writeupFilterTabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => applyWriteupFilter(tab.dataset.writeupFilter));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const next = (idx + (e.key === "ArrowRight" ? 1 : -1) + writeupFilterTabs.length) % writeupFilterTabs.length;
+      writeupFilterTabs[next].focus();
+      applyWriteupFilter(writeupFilterTabs[next].dataset.writeupFilter);
+    });
+  });
+}

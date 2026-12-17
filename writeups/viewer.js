@@ -1,0 +1,748 @@
+"use strict";
+
+const WRITEUPS = [
+  {
+    slug: "last-shift-at-the-chrome-shrine",
+    num: "01",
+    title: "Last Shift at the Chrome Shrine",
+    category: "Forensics",
+    difficulty: null,
+    points: 200,
+    date: "2026-12-03",
+    dir: "raijin-ctf-2026/forensics/01-last-shift-at-the-chrome-shrine/",
+    md: "raijin-ctf-2026/forensics/01-last-shift-at-the-chrome-shrine/01-last-shift-at-the-chrome-shrine.md",
+    assets: [
+      { label: "solve.py", path: "solve.py", type: "code", desc: "USB HID nibble & differential XOR solver" }
+    ]
+  },
+  {
+    slug: "dead-air",
+    num: "02",
+    title: "Dead Air",
+    category: "Forensics",
+    difficulty: null,
+    points: 200,
+    date: "2026-12-03",
+    dir: "raijin-ctf-2026/forensics/02-dead-air/",
+    md: "raijin-ctf-2026/forensics/02-dead-air/02-dead-air.md",
+    assets: [
+      { label: "solve.py", path: "solve.py", type: "code", desc: "Full PCAP -> ZIP -> SSTV -> QR solver" },
+      { label: "spec.jpg", path: "img/spec.jpg", type: "image", desc: "Stereo spectrogram (SSTV + Morse)" },
+      { label: "sstv.jpg", path: "img/sstv.jpg", type: "image", desc: "Decoded Robot 36 SSTV QR code" }
+    ]
+  },
+  {
+    slug: "fault-line",
+    num: "03",
+    title: "Fault Line",
+    category: "Hardware",
+    difficulty: "Insane",
+    points: 200,
+    date: "2026-12-01",
+    dir: "raijin-ctf-2026/hardware/01-fault-line/",
+    md: "raijin-ctf-2026/hardware/01-fault-line/01-fault-line.md",
+    assets: [
+      { label: "disasm_kestrel16.py", path: "disasm_kestrel16.py", type: "code", desc: "Custom Kestrel-16 16-bit disassembler" },
+      { label: "parse_vcd.py", path: "parse_vcd.py", type: "code", desc: "Logic-analyzer VCD & UART parser" }
+    ]
+  },
+  {
+    slug: "wick",
+    num: "04",
+    title: "Wick",
+    category: "Mobile",
+    difficulty: "Medium",
+    points: 200,
+    date: "2026-12-01",
+    dir: "raijin-ctf-2026/mobile/01-wick/",
+    md: "raijin-ctf-2026/mobile/01-wick/01-wick.md",
+    assets: [
+      { label: "solve.py", path: "solve.py", type: "code", desc: "Cert key derivation & reverse-VM solver" }
+    ]
+  },
+  {
+    slug: "hidden-door",
+    num: "05",
+    title: "Hidden Door",
+    category: "Mobile",
+    difficulty: "Medium",
+    points: 200,
+    date: "2026-12-01",
+    dir: "raijin-ctf-2026/mobile/02-hidden-door/",
+    md: "raijin-ctf-2026/mobile/02-hidden-door/02-hidden-door.md",
+    assets: [
+      { label: "solve.py", path: "solve.py", type: "code", desc: "Direct HTTP HMAC-chain protocol solver" }
+    ]
+  },
+  {
+    slug: "jeepney-dispatch",
+    num: "06",
+    title: "Jeepney Dispatch",
+    category: "Pwn",
+    difficulty: "Easy",
+    points: 100,
+    date: "2026-12-02",
+    dir: "raijin-ctf-2026/pwn/01-jeepney-dispatch/",
+    md: "raijin-ctf-2026/pwn/01-jeepney-dispatch/01-jeepney-dispatch.md",
+    assets: [
+      { label: "solve.py", path: "solve.py", type: "code", desc: "Pure-socket ret2win + stack alignment exploit" }
+    ]
+  }
+];
+
+const toastEl = document.getElementById("status-toast");
+const pillsEl = document.getElementById("writeup-pills");
+const activeMdPathEl = document.getElementById("active-md-path");
+const renderedEl = document.getElementById("md-rendered");
+const rawWrapEl = document.getElementById("md-raw-wrap");
+const rawCodeEl = document.getElementById("md-raw-code");
+const modeRenderedBtn = document.getElementById("mode-rendered");
+const modeRawBtn = document.getElementById("mode-raw");
+const copyMdBtn = document.getElementById("copy-md-btn");
+const openRawLink = document.getElementById("open-raw-link");
+const assetsWrap = document.getElementById("reader-assets");
+const assetsList = document.getElementById("reader-assets-list");
+const pagerPrev = document.getElementById("pager-prev");
+const pagerPrevTitle = document.getElementById("pager-prev-title");
+const pagerNext = document.getElementById("pager-next");
+const pagerNextTitle = document.getElementById("pager-next-title");
+
+const assetModal = document.getElementById("asset-modal");
+const assetModalTitle = document.getElementById("asset-modal-title");
+const assetModalKicker = document.getElementById("asset-modal-kicker");
+const assetCodeContent = document.getElementById("asset-code-content");
+const assetCopyBtn = document.getElementById("asset-copy-btn");
+const assetRawLink = document.getElementById("asset-raw-link");
+const assetCloseBtn = document.getElementById("asset-close-btn");
+
+const mdLightbox = document.getElementById("md-lightbox");
+const mdLightboxImg = document.getElementById("md-lightbox-img");
+const mdLightboxTitle = document.getElementById("md-lightbox-title");
+const mdLightboxOpen = document.getElementById("md-lightbox-open");
+const mdLightboxClose = document.getElementById("md-lightbox-close");
+
+let currentWriteup = WRITEUPS[0];
+let currentRawMd = "";
+let currentAssetCode = "";
+let currentMode = "rendered";
+let loadSeq = 0;
+let toastTimer = null;
+let lastFocus = null;
+
+function showToast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+}
+
+async function copyText(text, label) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(label + " copied to clipboard");
+  } catch (e) {
+    showToast("Copy blocked by browser — select text directly");
+  }
+}
+
+function resolveAssetPath(baseDir, relPath) {
+  if (/^(https?:|mailto:|#)/i.test(relPath)) return relPath;
+  const clean = relPath.replace(/^\.\//, "");
+  return baseDir + clean;
+}
+
+function setMode(mode) {
+  currentMode = mode === "raw" ? "raw" : "rendered";
+  const isRaw = currentMode === "raw";
+  modeRenderedBtn.setAttribute("aria-selected", String(!isRaw));
+  modeRawBtn.setAttribute("aria-selected", String(isRaw));
+  renderedEl.hidden = isRaw;
+  rawWrapEl.hidden = !isRaw;
+}
+
+// =========================================================
+// Safe DOM-based Markdown renderer (zero innerHTML, strict CSP)
+// =========================================================
+function appendInline(parent, text, baseDir) {
+  // Tokenize: inline code, images, links, bold, italic
+  const pattern = /(`[^`]+`|!\[[^\]]*\]\([^)]+\)|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*\n]+\*)/g;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+    }
+    const token = match[0];
+
+    if (token.startsWith("`")) {
+      const code = document.createElement("code");
+      code.textContent = token.slice(1, -1);
+      parent.appendChild(code);
+    } else if (token.startsWith("![")) {
+      const m = token.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+      if (m) {
+        const src = resolveAssetPath(baseDir, m[2].trim());
+        parent.appendChild(buildImageFigure(src, m[1]));
+      }
+    } else if (token.startsWith("[")) {
+      const m = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (m) {
+        const label = m[1];
+        const href = m[2].trim();
+        const a = document.createElement("a");
+        a.className = "inline";
+        const resolved = resolveAssetPath(baseDir, href);
+        a.href = resolved;
+
+        if (/\.py$/i.test(href) && !/^https?:/i.test(href)) {
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            openCodeAsset(resolved, href.split("/").pop(), "Python Solver Script");
+          });
+        } else if (/^https?:/i.test(href)) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        appendInline(a, label, baseDir);
+        parent.appendChild(a);
+      }
+    } else if (token.startsWith("**")) {
+      const strong = document.createElement("strong");
+      appendInline(strong, token.slice(2, -2), baseDir);
+      parent.appendChild(strong);
+    } else if (token.startsWith("*")) {
+      const em = document.createElement("em");
+      appendInline(em, token.slice(1, -1), baseDir);
+      parent.appendChild(em);
+    }
+
+    lastIndex = pattern.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+}
+
+function buildImageFigure(src, alt) {
+  const fig = document.createElement("figure");
+  fig.className = "md-figure";
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "md-figure-btn";
+  btn.setAttribute("aria-label", "Inspect full-size screenshot: " + (alt || "Screenshot"));
+
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = alt || "";
+  img.loading = "lazy";
+  img.decoding = "async";
+  btn.appendChild(img);
+
+  btn.addEventListener("click", () => openImageLightbox(src, alt || "Challenge screenshot"));
+  fig.appendChild(btn);
+
+  if (alt) {
+    const cap = document.createElement("figcaption");
+    cap.textContent = alt + " · Click to zoom";
+    fig.appendChild(cap);
+  }
+  return fig;
+}
+
+function buildCodeBlock(lang, codeText) {
+  const wrap = document.createElement("div");
+  wrap.className = "md-codeblock";
+
+  const bar = document.createElement("div");
+  bar.className = "md-codeblock-bar";
+
+  const langTag = document.createElement("span");
+  langTag.className = "md-codeblock-lang";
+  langTag.textContent = lang || "output";
+
+  const copyBtn = document.createElement("button");
+  copyBtn.type = "button";
+  copyBtn.className = "md-codeblock-copy";
+  copyBtn.textContent = "Copy";
+  copyBtn.addEventListener("click", () => copyText(codeText, (lang || "Code") + " block"));
+
+  bar.appendChild(langTag);
+  bar.appendChild(copyBtn);
+
+  const pre = document.createElement("pre");
+  const code = document.createElement("code");
+  code.textContent = codeText;
+  pre.appendChild(code);
+
+  wrap.appendChild(bar);
+  wrap.appendChild(pre);
+  return wrap;
+}
+
+function splitTableRow(line) {
+  return line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((c) => c.trim());
+}
+
+function isTableSeparator(line) {
+  return /^\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?$/.test(line.trim());
+}
+
+function renderMarkdown(md, baseDir) {
+  const frag = document.createDocumentFragment();
+  const lines = md.replace(/\r\n/g, "\n").split("\n");
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      i += 1;
+      continue;
+    }
+
+    // Fenced code block
+    const fence = trimmed.match(/^```([\w-]*)\s*$/);
+    if (fence) {
+      const lang = fence[1] || "text";
+      const buf = [];
+      i += 1;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) {
+        buf.push(lines[i]);
+        i += 1;
+      }
+      i += 1; // consume closing ```
+      frag.appendChild(buildCodeBlock(lang, buf.join("\n")));
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^-{3,}$/.test(trimmed)) {
+      const hr = document.createElement("hr");
+      hr.className = "md-hr";
+      frag.appendChild(hr);
+      i += 1;
+      continue;
+    }
+
+    // Headings (# .. ####)
+    const heading = trimmed.match(/^(#{1,4})\s+(.+)$/);
+    if (heading) {
+      const level = heading[1].length;
+      const el = document.createElement("h" + level);
+      appendInline(el, heading[2], baseDir);
+      frag.appendChild(el);
+      i += 1;
+      continue;
+    }
+
+    // Standalone image line
+    const imgLine = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgLine) {
+      const src = resolveAssetPath(baseDir, imgLine[2].trim());
+      frag.appendChild(buildImageFigure(src, imgLine[1]));
+      i += 1;
+      continue;
+    }
+
+    // Blockquote
+    if (trimmed.startsWith(">")) {
+      const qLines = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) {
+        qLines.push(lines[i].trim().replace(/^>\s?/, ""));
+        i += 1;
+      }
+      const bq = document.createElement("blockquote");
+      bq.className = "md-callout";
+      const p = document.createElement("p");
+      appendInline(p, qLines.join(" "), baseDir);
+      bq.appendChild(p);
+      frag.appendChild(bq);
+      continue;
+    }
+
+    // Pipe table
+    if (trimmed.includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+      const headers = splitTableRow(lines[i]);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().includes("|") && lines[i].trim() !== "") {
+        rows.push(splitTableRow(lines[i]));
+        i += 1;
+      }
+      const wrap = document.createElement("div");
+      wrap.className = "md-table-wrap";
+      const table = document.createElement("table");
+      table.className = "md-table";
+
+      const thead = document.createElement("thead");
+      const htr = document.createElement("tr");
+      headers.forEach((h) => {
+        const th = document.createElement("th");
+        appendInline(th, h, baseDir);
+        htr.appendChild(th);
+      });
+      thead.appendChild(htr);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      rows.forEach((r) => {
+        const tr = document.createElement("tr");
+        r.forEach((cell) => {
+          const td = document.createElement("td");
+          appendInline(td, cell, baseDir);
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      frag.appendChild(wrap);
+      continue;
+    }
+
+    // Unordered list
+    if (/^[-*]\s+/.test(trimmed)) {
+      const ul = document.createElement("ul");
+      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+        const li = document.createElement("li");
+        let itemText = lines[i].trim().replace(/^[-*]\s+/, "");
+        i += 1;
+        while (
+          i < lines.length &&
+          lines[i].trim() !== "" &&
+          !/^[-*]\s+/.test(lines[i].trim()) &&
+          !/^\d+\.\s+/.test(lines[i].trim()) &&
+          !/^(#{1,4}|```|---|\>)/.test(lines[i].trim())
+        ) {
+          itemText += " " + lines[i].trim();
+          i += 1;
+        }
+        appendInline(li, itemText, baseDir);
+        ul.appendChild(li);
+      }
+      frag.appendChild(ul);
+      continue;
+    }
+
+    // Ordered list (handles indented fenced code blocks inside steps cleanly)
+    if (/^\d+\.\s+/.test(trimmed)) {
+      const ol = document.createElement("ol");
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        const li = document.createElement("li");
+        const stepP = document.createElement("p");
+        let itemText = lines[i].trim().replace(/^\d+\.\s+/, "");
+        i += 1;
+        while (
+          i < lines.length &&
+          lines[i].trim() !== "" &&
+          !/^\d+\.\s+/.test(lines[i].trim()) &&
+          !/^```/.test(lines[i].trim()) &&
+          !/^(#{1,4}|---|\>)/.test(lines[i].trim())
+        ) {
+          itemText += " " + lines[i].trim();
+          i += 1;
+        }
+        appendInline(stepP, itemText, baseDir);
+        li.appendChild(stepP);
+
+        // Attach any immediate indented fenced block to this list item
+        while (i < lines.length && /^\s+```/.test(lines[i])) {
+          const innerFence = lines[i].trim().match(/^```([\w-]*)\s*$/);
+          const lang = (innerFence && innerFence[1]) || "text";
+          const buf = [];
+          i += 1;
+          while (i < lines.length && !lines[i].trim().startsWith("```")) {
+            buf.push(lines[i].replace(/^ {1,4}/, ""));
+            i += 1;
+          }
+          i += 1;
+          li.appendChild(buildCodeBlock(lang, buf.join("\n")));
+          if (i < lines.length && lines[i].trim() !== "" && /^\s{2,}/.test(lines[i]) && !/^\d+\.\s+/.test(lines[i].trim())) {
+            const note = document.createElement("p");
+            appendInline(note, lines[i].trim(), baseDir);
+            li.appendChild(note);
+            i += 1;
+          }
+        }
+
+        ol.appendChild(li);
+      }
+      frag.appendChild(ol);
+      continue;
+    }
+
+    // Standard paragraph
+    const pLines = [trimmed];
+    i += 1;
+    while (
+      i < lines.length &&
+      lines[i].trim() !== "" &&
+      !/^(#{1,4}\s|```|---$|>|[-*]\s|\d+\.\s|!\[)/.test(lines[i].trim()) &&
+      !(lines[i].includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
+    ) {
+      pLines.push(lines[i].trim());
+      i += 1;
+    }
+    const p = document.createElement("p");
+    appendInline(p, pLines.join(" "), baseDir);
+    frag.appendChild(p);
+  }
+
+  return frag;
+}
+
+// =========================================================
+// Asset Code Modal & Image Zoom Lightbox
+// =========================================================
+async function openCodeAsset(url, filename, kicker) {
+  lastFocus = document.activeElement;
+  assetModalTitle.textContent = filename;
+  assetModalKicker.textContent = kicker || "Challenge Asset";
+  assetRawLink.href = url;
+  assetCodeContent.textContent = "Loading " + filename + "...";
+  currentAssetCode = "";
+
+  assetModal.classList.add("open");
+  assetModal.setAttribute("aria-hidden", "false");
+  assetModal.inert = false;
+  document.body.classList.add("no-scroll");
+  assetCloseBtn.focus();
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    currentAssetCode = await res.text();
+    assetCodeContent.textContent = currentAssetCode;
+  } catch (err) {
+    assetCodeContent.textContent = "Could not load " + filename + " (" + err.message + ").";
+  }
+}
+
+function closeCodeAsset() {
+  if (!assetModal.classList.contains("open")) return;
+  assetModal.classList.remove("open");
+  assetModal.setAttribute("aria-hidden", "true");
+  assetModal.inert = true;
+  document.body.classList.remove("no-scroll");
+  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+}
+
+function openImageLightbox(src, title) {
+  lastFocus = document.activeElement;
+  mdLightboxImg.src = src;
+  mdLightboxImg.alt = title;
+  mdLightboxTitle.textContent = title;
+  mdLightboxOpen.href = src;
+
+  mdLightbox.classList.add("open");
+  mdLightbox.setAttribute("aria-hidden", "false");
+  mdLightbox.inert = false;
+  document.body.classList.add("no-scroll");
+  mdLightboxClose.focus();
+}
+
+function closeImageLightbox() {
+  if (!mdLightbox.classList.contains("open")) return;
+  mdLightbox.classList.remove("open");
+  mdLightbox.setAttribute("aria-hidden", "true");
+  mdLightbox.inert = true;
+  document.body.classList.remove("no-scroll");
+  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+}
+
+// =========================================================
+// Navigation & Loader
+// =========================================================
+function buildPills() {
+  pillsEl.textContent = "";
+  WRITEUPS.forEach((w) => {
+    const a = document.createElement("a");
+    a.className = "reader-pill";
+    a.href = "?post=" + encodeURIComponent(w.slug);
+    a.dataset.slug = w.slug;
+    a.setAttribute("role", "listitem");
+
+    const cat = document.createElement("span");
+    cat.className = "reader-pill-cat";
+    cat.textContent = w.category;
+
+    const title = document.createElement("span");
+    title.className = "reader-pill-title";
+    title.textContent = w.title;
+
+    a.appendChild(cat);
+    a.appendChild(title);
+
+    a.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      loadWriteup(w.slug, true);
+    });
+    pillsEl.appendChild(a);
+  });
+}
+
+function renderAssetsBar(w) {
+  assetsList.textContent = "";
+  if (!w.assets || !w.assets.length) {
+    assetsWrap.hidden = true;
+    return;
+  }
+  assetsWrap.hidden = false;
+
+  w.assets.forEach((asset) => {
+    const fullUrl = resolveAssetPath(w.dir, asset.path);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "asset-chip";
+    btn.title = asset.desc;
+
+    const badge = document.createElement("span");
+    badge.className = "asset-chip-kind";
+    badge.textContent = asset.type === "image" ? "IMG" : "PY";
+
+    const lbl = document.createElement("span");
+    lbl.textContent = asset.label;
+
+    btn.appendChild(badge);
+    btn.appendChild(lbl);
+
+    btn.addEventListener("click", () => {
+      if (asset.type === "image") {
+        openImageLightbox(fullUrl, w.title + " · " + asset.desc);
+      } else {
+        openCodeAsset(fullUrl, asset.label, w.title + " · " + asset.desc);
+      }
+    });
+    assetsList.appendChild(btn);
+  });
+}
+
+function updatePager(index) {
+  if (index > 0) {
+    const prev = WRITEUPS[index - 1];
+    pagerPrev.hidden = false;
+    pagerPrev.href = "?post=" + encodeURIComponent(prev.slug);
+    pagerPrevTitle.textContent = prev.title + " (" + prev.category + ")";
+    pagerPrev.onclick = (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      loadWriteup(prev.slug, true);
+    };
+  } else {
+    pagerPrev.hidden = true;
+  }
+
+  if (index < WRITEUPS.length - 1) {
+    const next = WRITEUPS[index + 1];
+    pagerNext.hidden = false;
+    pagerNext.href = "?post=" + encodeURIComponent(next.slug);
+    pagerNextTitle.textContent = next.title + " (" + next.category + ")";
+    pagerNext.onclick = (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      loadWriteup(next.slug, true);
+    };
+  } else {
+    pagerNext.hidden = true;
+  }
+}
+
+async function loadWriteup(slug, pushHistory) {
+  const seq = ++loadSeq;
+  const idx = Math.max(0, WRITEUPS.findIndex((w) => w.slug === slug));
+  const w = WRITEUPS[idx];
+  currentWriteup = w;
+
+  if (pushHistory) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("post", w.slug);
+    history.pushState({ slug: w.slug }, "", url.toString());
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.title = w.title + " (" + w.category + ") · Raijin CTF 2026 | Mik";
+  activeMdPathEl.textContent = "~/" + w.md;
+  openRawLink.href = w.md;
+
+  pillsEl.querySelectorAll(".reader-pill").forEach((pill) => {
+    const isActive = pill.dataset.slug === w.slug;
+    pill.classList.toggle("active", isActive);
+    if (isActive) pill.setAttribute("aria-current", "page");
+    else pill.removeAttribute("aria-current");
+  });
+
+  renderAssetsBar(w);
+  updatePager(idx);
+
+  renderedEl.textContent = "";
+  const loading = document.createElement("p");
+  loading.className = "md-loading";
+  loading.textContent = "Loading " + w.md + "...";
+  renderedEl.appendChild(loading);
+
+  try {
+    const res = await fetch(w.md);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const text = await res.text();
+    if (seq !== loadSeq) return;
+    currentRawMd = text;
+    rawCodeEl.textContent = currentRawMd;
+    renderedEl.textContent = "";
+    renderedEl.appendChild(renderMarkdown(currentRawMd, w.dir));
+  } catch (err) {
+    if (seq !== loadSeq) return;
+    renderedEl.textContent = "";
+    const errP = document.createElement("p");
+    errP.className = "md-loading";
+    errP.textContent = "Could not load write-up Markdown (" + err.message + ").";
+    renderedEl.appendChild(errP);
+  }
+}
+
+// Event wiring
+modeRenderedBtn.addEventListener("click", () => setMode("rendered"));
+modeRawBtn.addEventListener("click", () => setMode("raw"));
+copyMdBtn.addEventListener("click", () => {
+  if (currentRawMd) copyText(currentRawMd, currentWriteup.title + " Markdown");
+});
+assetCopyBtn.addEventListener("click", () => {
+  if (currentAssetCode) copyText(currentAssetCode, assetModalTitle.textContent);
+});
+assetCloseBtn.addEventListener("click", closeCodeAsset);
+assetModal.addEventListener("click", (e) => {
+  if (e.target === assetModal) closeCodeAsset();
+});
+mdLightboxClose.addEventListener("click", closeImageLightbox);
+mdLightbox.addEventListener("click", (e) => {
+  if (e.target === mdLightbox) closeImageLightbox();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeCodeAsset();
+    closeImageLightbox();
+  }
+});
+
+window.addEventListener("popstate", () => {
+  const params = new URLSearchParams(window.location.search);
+  loadWriteup(params.get("post") || WRITEUPS[0].slug, false);
+});
+
+// Initialize
+buildPills();
+const initialParams = new URLSearchParams(window.location.search);
+if (initialParams.get("view") === "raw") setMode("raw");
+else setMode("rendered");
+loadWriteup(initialParams.get("post") || WRITEUPS[0].slug, false);
