@@ -297,10 +297,270 @@ const WRITEUPS = [
     assets: [
       { label: "solve.py", path: "solve.py", type: "code", desc: "Solver script" }
     ]
+  },
+  {
+    slug: "scada-pulse",
+    event: "starquest",
+    num: "01",
+    title: "SCADA Pulse",
+    category: "Crypto",
+    difficulty: "Easy",
+    points: 100,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/cryptography/",
+    md: "starquest-ctf-2026/cryptography/01-scada-pulse.md",
+    assets: []
+  },
+  {
+    slug: "ticket-sentinel",
+    event: "starquest",
+    num: "02",
+    title: "Ticket Sentinel",
+    category: "Crypto",
+    difficulty: "Medium",
+    points: 200,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/cryptography/",
+    md: "starquest-ctf-2026/cryptography/02-ticket-sentinel.md",
+    assets: []
+  },
+  {
+    slug: "echo-kem",
+    event: "starquest",
+    num: "03",
+    title: "Echo KEM",
+    category: "Crypto",
+    difficulty: "Hard",
+    points: 300,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/cryptography/",
+    md: "starquest-ctf-2026/cryptography/03-echo-kem.md",
+    assets: []
+  },
+  {
+    slug: "sticky-fingers",
+    event: "starquest",
+    num: "04",
+    title: "Sticky Fingers",
+    category: "Forensics",
+    difficulty: "Easy",
+    points: 100,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/forensics/",
+    md: "starquest-ctf-2026/forensics/04-sticky-fingers.md",
+    assets: []
+  },
+  {
+    slug: "chronos-anomaly",
+    event: "starquest",
+    num: "05",
+    title: "Chronos Anomaly",
+    category: "Forensics",
+    difficulty: "Medium",
+    points: 200,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/forensics/",
+    md: "starquest-ctf-2026/forensics/05-chronos-anomaly.md",
+    assets: []
+  },
+  {
+    slug: "beacon-in-the-dark",
+    event: "starquest",
+    num: "06",
+    title: "Beacon in the Dark",
+    category: "Networking",
+    difficulty: "Easy",
+    points: 100,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/networking/",
+    md: "starquest-ctf-2026/networking/06-beacon-in-the-dark.md",
+    assets: [
+      { label: "solve.py", path: "beacon-in-the-dark/solve.py", type: "code", desc: "BMSP UDP stream reassembler" }
+    ]
+  },
+  {
+    slug: "echoes-of-exfiltration",
+    event: "starquest",
+    num: "07",
+    title: "Echoes of Exfiltration",
+    category: "Networking",
+    difficulty: "Medium",
+    points: 200,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/networking/",
+    md: "starquest-ctf-2026/networking/07-echoes-of-exfiltration.md",
+    assets: [
+      { label: "solve.py", path: "echoes-of-exfiltration/solve.py", type: "code", desc: "DNS tunnel & SHA-256 keystream extractor" }
+    ]
+  },
+  {
+    slug: "silent-wire",
+    event: "starquest",
+    num: "08",
+    title: "Silent Wire",
+    category: "Networking",
+    difficulty: "Hard",
+    points: 300,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/networking/",
+    md: "starquest-ctf-2026/networking/08-silent-wire.md",
+    assets: []
+  },
+  {
+    slug: "bastion-sentinel",
+    event: "starquest",
+    num: "09",
+    title: "Bastion Sentinel",
+    category: "Reversing",
+    difficulty: "Easy",
+    points: 100,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/reverse-engineering/",
+    md: "starquest-ctf-2026/reverse-engineering/09-bastion-sentinel.md",
+    assets: [
+      { label: "solve.py", path: "bastion-sentinel/solve.py", type: "code", desc: "16-state machine key solver" }
+    ]
+  },
+  {
+    slug: "spectre-core",
+    event: "starquest",
+    num: "10",
+    title: "Spectre Core",
+    category: "Reversing",
+    difficulty: "Medium",
+    points: 200,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/reverse-engineering/",
+    md: "starquest-ctf-2026/reverse-engineering/10-spectre-core.md",
+    assets: [
+      { label: "disasm.py", path: "spectre-core/disasm.py", type: "code", desc: "Custom VM disassembler" },
+      { label: "solve.py", path: "spectre-core/solve.py", type: "code", desc: "Feistel cipher solver" }
+    ]
+  },
+  {
+    slug: "hyperion-aegis",
+    event: "starquest",
+    num: "11",
+    title: "Hyperion Aegis",
+    category: "Reversing",
+    difficulty: "Hard",
+    points: 300,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/reverse-engineering/",
+    md: "starquest-ctf-2026/reverse-engineering/11-hyperion-aegis.md",
+    assets: [
+      { label: "decrypt_jit.py", path: "hyperion-aegis/decrypt_jit.py", type: "code", desc: "In-memory JIT payload decryptor" },
+      { label: "solve.py", path: "hyperion-aegis/solve.py", type: "code", desc: "Z3 MBA constraint solver" }
+    ]
+  },
+  {
+    slug: "chimera-gate",
+    event: "starquest",
+    num: "12",
+    title: "Chimera Gate",
+    category: "Stego",
+    difficulty: "Easy",
+    points: 100,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/steganography/",
+    md: "starquest-ctf-2026/steganography/12-chimera-gate.md",
+    assets: []
+  },
+  {
+    slug: "covert-pixel-dispatcher",
+    event: "starquest",
+    num: "13",
+    title: "Covert Pixel Dispatcher",
+    category: "Stego",
+    difficulty: "Medium",
+    points: 200,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/steganography/",
+    md: "starquest-ctf-2026/steganography/13-covert-pixel-dispatcher.md",
+    assets: [
+      { label: "solve.py", path: "covert-pixel-dispatcher/solve.py", type: "code", desc: "IHDR-CRC seeded PRNG LSB extractor" }
+    ]
+  },
+  {
+    slug: "silent-resonance",
+    event: "starquest",
+    num: "14",
+    title: "Silent Resonance",
+    category: "Stego",
+    difficulty: "Hard",
+    points: 300,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/steganography/",
+    md: "starquest-ctf-2026/steganography/14-silent-resonance.md",
+    assets: [
+      { label: "solve.py", path: "silent-resonance/solve.py", type: "code", desc: "Ultrasonic FSK demodulator" }
+    ]
+  },
+  {
+    slug: "shadow-courier",
+    event: "starquest",
+    num: "15",
+    title: "Shadow Courier",
+    category: "Mobile",
+    difficulty: "Easy",
+    points: 100,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/mobile/",
+    md: "starquest-ctf-2026/mobile/15-shadow-courier.md",
+    assets: [
+      { label: "solve.py", path: "shadow-courier/solve.py", type: "code", desc: "Vault AES decryptor" }
+    ]
+  },
+  {
+    slug: "rogue-mdm-core",
+    event: "starquest",
+    num: "16",
+    title: "Rogue MDM Core",
+    category: "Mobile",
+    difficulty: "Medium",
+    points: 200,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/mobile/",
+    md: "starquest-ctf-2026/mobile/16-rogue-mdm-core.md",
+    assets: [
+      { label: "solve.py", path: "rogue-mdm-core/solve.py", type: "code", desc: "JNI S-box/XOR passcode solver" }
+    ]
+  },
+  {
+    slug: "stealth-drm-guard",
+    event: "starquest",
+    num: "17",
+    title: "Stealth DRM Guard",
+    category: "Mobile",
+    difficulty: "Hard",
+    points: 300,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/mobile/",
+    md: "starquest-ctf-2026/mobile/17-stealth-drm-guard.md",
+    assets: [
+      { label: "solve.py", path: "stealth-drm-guard/solve.py", type: "code", desc: "ChaCha20 stage2 DEX decryptor & solver" },
+      { label: "LicenseManager.java", path: "stealth-drm-guard/LicenseManager.java", type: "code", desc: "Decompiled stage-2 license verifier" }
+    ]
+  },
+  {
+    slug: "iron-monolith",
+    event: "starquest",
+    num: "18",
+    title: "Iron Monolith",
+    category: "Web",
+    difficulty: "Medium",
+    points: null,
+    date: "2026-12-19",
+    dir: "starquest-ctf-2026/web/",
+    md: "starquest-ctf-2026/web/05-iron-monolith-ftp-parity-cipher.md",
+    assets: [
+      { label: "solve.py", path: "iron-monolith/solve.py", type: "code", desc: "Parity-bit liner-note cipher decoder" }
+    ]
   }
 ];
 
 const EVENTS = {
+  starquest: { name: "ASEAN StarQuest CTF 2026", path: "~/writeups/starquest-ctf-2026/" },
   raijin: { name: "Raijin CTF 2026", path: "~/writeups/raijin-ctf-2026/" },
   unit7000: { name: "UNIT7000 CTF", path: "~/writeups/unit7000-ctf/" }
 };
@@ -968,7 +1228,7 @@ const evPill = document.getElementById("event-pill");
 const evBack = document.getElementById("back-link");
 if (evLbl) evLbl.textContent = evInfo.name + " \u00b7 " + inEvent().length + " Write-ups";
 if (evPill) evPill.textContent = evInfo.name;
-if (evBack) evBack.href = "../index.html#" + (currentEvent === "unit7000" ? "unit7000-writeups" : "raijin-writeups");
+if (evBack) evBack.href = "../index.html#" + currentEvent + "-writeups";
 buildPills();
 const initialParams = new URLSearchParams(window.location.search);
 if (initialParams.get("view") === "raw") setMode("raw");

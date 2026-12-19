@@ -226,6 +226,25 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
         <h2 class="section-heading" id="heading-ctf">CTF &amp; Proof</h2>
 
         <div class="proof-grid" data-gallery="CTF &amp; Proof">
+          <article class="proof-card">
+            <a class="proof-link gallery-item" href="assets/starquest-ctf-scoreboard.jpg" data-title="ASEAN StarQuest CTF 2026 · Rank #190">
+              <div class="proof-media proof-media--dark">
+                <img src="assets/starquest-ctf-scoreboard.jpg" alt="ASEAN StarQuest CTF 2026 final scoreboard for michael.c (Adamson University, Philippines): 190th place, 3,700 points, 19 solves (82.61%), 4 fails, across Web Exploitation, Networking, Mobile Security, Reverse Engineering, Cryptography, Forensics, and Steganography" width="1024" height="566" loading="lazy" decoding="async">
+              </div>
+              <div class="proof-body">
+                <p class="proof-meta">Dec 2026 · AJCCBC · Solo · View scoreboard</p>
+                <h3>ASEAN StarQuest CTF 2026 · Rank #190 <span class="arrow" aria-hidden="true">↗</span></h3>
+                <p>Competed solo representing Adamson University as <strong>michael.c</strong>, placing 190th with 3,700 points and 19 solves (82.61% accuracy) — sweeping 3/3 in Crypto, Networking, Reversing, Steganography, and Mobile Security.</p>
+                <ul class="tags">
+                  <li>#190 overall</li>
+                  <li>3,700 pts</li>
+                  <li>19 solves · 82.61%</li>
+                  <li>AJCCBC</li>
+                </ul>
+              </div>
+            </a>
+          </article>
+
           <article class="proof-card proof-card--static">
             <div class="proof-gallery" aria-label="HackForGov 5 event photos">
               <a class="gallery-item gallery-item--lead" href="assets/hackforgov5-team.jpg" data-webp="assets/hackforgov5-team.webp" data-title="HackForGov 5 · Team cyberf4lcons" aria-label="View photo: Team cyberf4lcons holding HackForGov 5 certificates">
@@ -347,6 +366,289 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
         <h2 class="section-heading" id="heading-writeups">Writeups</h2>
 
         <div class="writeup-folders">
+          <article class="writeup-folder" id="starquest-writeups">
+            <button type="button" class="folder-toggle" id="folder-starquest-btn" aria-expanded="false" aria-controls="folder-starquest">
+              <svg class="folder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.6 0 1.2.25 1.6.7L12 6h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Z"/></svg>
+              <span class="folder-info">
+                <strong class="folder-name">ASEAN StarQuest CTF 2026 Write-ups</strong>
+                <span class="folder-meta">18 challenges · Crypto, Forensics, Networking, Reversing, Stego, Mobile, Web</span>
+              </span>
+              <span class="folder-path">~/writeups/starquest-ctf-2026/</span>
+              <svg class="folder-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="folder-body" id="folder-starquest" role="region" aria-labelledby="folder-starquest-btn" hidden>
+              <div class="ai-disclosure ai-disclosure--compact" role="note" aria-label="Methodology and AI assistance disclosure">
+                <span class="ai-disclosure-tag">AI-Assisted Workflow</span>
+                <p>I led the triage, hands-on Kali Linux commands, and investigative pivots myself, using AI for <strong>automation, solver script writing, and deep technical analysis</strong>.</p>
+              </div>
+
+              <div class="writeup-filters" role="tablist" aria-label="Filter StarQuest write-ups by category">
+                <button type="button" class="filter-tab" role="tab" aria-selected="true" data-writeup-filter="all">All (18)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="cryptography">Crypto (3)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="forensics">Forensics (2)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="networking">Networking (3)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="reversing">Reversing (3)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="steganography">Stego (3)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="mobile">Mobile (3)</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-writeup-filter="web">Web (1)</button>
+              </div>
+
+              <div class="writeup-grid">
+                <article class="writeup-card" data-category="cryptography">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Crypto · Easy</span>
+                    <span class="writeup-pts">100 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=scada-pulse">SCADA Pulse</a></h3>
+                  <p>Recovered the hidden 64-bit LCG multiplier and increment from five known-plaintext RTU telemetry packets, then generated the full keystream to decrypt the emergency flag transmission.</p>
+                  <ul class="tags"><li>LCG State Recovery</li><li>Stream Cipher</li><li>Modular Arithmetic</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=scada-pulse">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=scada-pulse&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="cryptography">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Crypto · Medium</span>
+                    <span class="writeup-pts">200 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=ticket-sentinel">Ticket Sentinel</a></h3>
+                  <p>Exploited AES-128-GCM nonce reuse (the forbidden attack) across two intercepted dispatch tickets to recover the GHASH subkey over GF(2¹²⁸) and forge a valid admin vault-export tag.</p>
+                  <ul class="tags"><li>AES-GCM Nonce Reuse</li><li>GHASH Forgery</li><li>GF(2¹²⁸)</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=ticket-sentinel">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=ticket-sentinel&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="cryptography">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Crypto · Hard</span>
+                    <span class="writeup-pts">300 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=echo-kem">Echo KEM</a></h3>
+                  <p>Broke a biased-secret LWE Key Encapsulation Mechanism by canceling the constant secret bias and running LLL lattice reduction to recover the short secret vector and decrypt the AES-256-CTR flag.</p>
+                  <ul class="tags"><li>LWE Lattice Attack</li><li>LLL Reduction</li><li>Post-Quantum</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=echo-kem">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=echo-kem&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="forensics">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Forensics · Easy</span>
+                    <span class="writeup-pts">100 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=sticky-fingers">Sticky Fingers</a></h3>
+                  <p>Correlated setupapi.dev.log, SYSTEM USBSTOR/MountedDevices, and UsrClass.dat ShellBags to trace an insider's removable SanDisk drive and decode the hex-encoded exfiltration folder.</p>
+                  <ul class="tags"><li>Windows Registry</li><li>ShellBags</li><li>USB Forensics</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=sticky-fingers">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=sticky-fingers&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="forensics">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Forensics · Medium</span>
+                    <span class="writeup-pts">200 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=chronos-anomaly">Chronos Anomaly</a></h3>
+                  <p>Reconstructed an incident timeline from cleared EVTX logs and NTFS $MFT/$LogFile artifacts, spotting timestomping ($SI vs $FN) to uncover a hidden Alternate Data Stream payload.</p>
+                  <ul class="tags"><li>NTFS $MFT</li><li>Timestomping</li><li>ADS Carving</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=chronos-anomaly">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=chronos-anomaly&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="networking">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Networking · Easy</span>
+                    <span class="writeup-pts">100 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=beacon-in-the-dark">Beacon in the Dark</a></h3>
+                  <p>Isolated anomalous UDP/9200 traffic using a custom BMSP protocol from an industrial chiller controller, then reordered and reassembled out-of-order Type-3 ASCII chunks to recover the token.</p>
+                  <ul class="tags"><li>PCAPNG</li><li>Custom UDP Protocol</li><li>solve.py</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=beacon-in-the-dark">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=beacon-in-the-dark&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="networking">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Networking · Medium</span>
+                    <span class="writeup-pts">200 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=echoes-of-exfiltration">Echoes of Exfiltration</a></h3>
+                  <p>Filtered 11,088 DNS packets to isolate covert subdomain exfiltration from a single workstation, decrypted the SHA-256 keystream payload, and extracted the staged tar.gz archive.</p>
+                  <ul class="tags"><li>DNS Tunneling</li><li>SHA-256 Keystream</li><li>solve.py</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=echoes-of-exfiltration">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=echoes-of-exfiltration&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="networking">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Networking · Hard</span>
+                    <span class="writeup-pts">300 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=silent-wire">Silent Wire</a></h3>
+                  <p>Decrypted TLS 1.3 sessions using an extracted NSS sslkeys.log file, then dissected HTTP/2 gRPC Protobuf frames sent to a rogue telemetry endpoint to recover the exfiltrated secret.</p>
+                  <ul class="tags"><li>TLS 1.3 Decryption</li><li>HTTP/2 gRPC</li><li>Protobuf</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=silent-wire">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=silent-wire&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="reversing">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Reversing · Easy</span>
+                    <span class="writeup-pts">100 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=bastion-sentinel">Bastion Sentinel</a></h3>
+                  <p>Reversed a stripped 64-bit PIE ELF binary implementing a 16-state activation key validator, solving the digit constraints for the AUTH-XXXX-XXXX-XXXX token in Python.</p>
+                  <ul class="tags"><li>ELF64</li><li>State Machine</li><li>solve.py</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=bastion-sentinel">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=bastion-sentinel&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="reversing">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Reversing · Medium</span>
+                    <span class="writeup-pts">200 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=spectre-core">Spectre Core</a></h3>
+                  <p>Wrote a custom disassembler for the firmware.spc bytecode executed by spectre_runner, identifying an embedded Feistel cipher and inverting it to recover the verification token.</p>
+                  <ul class="tags"><li>Custom VM</li><li>Feistel Cipher</li><li>2 Python Tools</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=spectre-core">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=spectre-core&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="reversing">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Reversing · Hard</span>
+                    <span class="writeup-pts">300 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=hyperion-aegis">Hyperion Aegis</a></h3>
+                  <p>Decrypted an in-memory JIT validation stage from a stripped staging binary, then modeled its Mixed Boolean-Arithmetic (MBA) constraints in Z3 to recover the exact operator token.</p>
+                  <ul class="tags"><li>JIT Payload</li><li>MBA + Z3</li><li>2 Python Tools</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=hyperion-aegis">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=hyperion-aegis&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="steganography">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Stego · Easy</span>
+                    <span class="writeup-pts">100 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=chimera-gate">Chimera Gate</a></h3>
+                  <p>Inspected an employee badge PNG past its IEND chunk to carve a polyglot ZIP archive appended as a trailer, recovering the concealed manifest and containment token.</p>
+                  <ul class="tags"><li>PNG Polyglot</li><li>ZIP Trailer</li><li>Binary Carving</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=chimera-gate">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=chimera-gate&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="steganography">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Stego · Medium</span>
+                    <span class="writeup-pts">200 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=covert-pixel-dispatcher">Covert Pixel Dispatcher</a></h3>
+                  <p>Seeded Python's Mersenne Twister with the PNG IHDR CRC32 to reproduce the permuted pixel-coordinate sequence, extracting channel-rotated LSBs and decompressing the zlib payload.</p>
+                  <ul class="tags"><li>PRNG-Shuffled LSB</li><li>IHDR CRC32</li><li>solve.py</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=covert-pixel-dispatcher">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=covert-pixel-dispatcher&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="steganography">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Stego · Hard</span>
+                    <span class="writeup-pts">300 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=silent-resonance">Silent Resonance</a></h3>
+                  <p>Located near-ultrasonic 19/20 kHz two-tone FSK carriers hidden in an ambient auditorium WAV recording, then synchronized on the frame preamble to demodulate the covert bitstream.</p>
+                  <ul class="tags"><li>Ultrasonic FSK</li><li>DSP / FFT</li><li>solve.py</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=silent-resonance">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=silent-resonance&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="mobile">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Mobile · Easy</span>
+                    <span class="writeup-pts">100 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=shadow-courier">Shadow Courier</a></h3>
+                  <p>Decompiled an Android authenticator APK with jadx to uncover an exported deep-link activity and its hardcoded AES key, decrypting assets/vault.enc directly offline.</p>
+                  <ul class="tags"><li>Android APK</li><li>Deep Link</li><li>solve.py</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=shadow-courier">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=shadow-courier&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="mobile">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Mobile · Medium</span>
+                    <span class="writeup-pts">200 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=rogue-mdm-core">Rogue MDM Core</a></h3>
+                  <p>Reversed the arm64-v8a native library libmdmcore.so inside a rogue MDM APK to invert its JNI S-box and XOR checksum verification and recover the enrollment passcode.</p>
+                  <ul class="tags"><li>ARM64 JNI</li><li>S-Box / XOR</li><li>solve.py</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=rogue-mdm-core">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=rogue-mdm-core&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="mobile">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Mobile · Hard</span>
+                    <span class="writeup-pts">300 pts · Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=stealth-drm-guard">Stealth DRM Guard</a></h3>
+                  <p>Defeated an anti-hooking native DRM guard by reproducing its ChaCha20 decryption of assets/stage2.bin, decompiling the hidden DEX LicenseManager, and solving the license check.</p>
+                  <ul class="tags"><li>ChaCha20 DEX</li><li>Anti-Frida Bypass</li><li>solve.py</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=stealth-drm-guard">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=stealth-drm-guard&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+
+                <article class="writeup-card" data-category="web">
+                  <div class="writeup-card-top">
+                    <span class="writeup-cat">Web · Medium</span>
+                    <span class="writeup-pts">Dec 2026</span>
+                  </div>
+                  <h3><a href="writeups/index.html?event=starquest&amp;post=iron-monolith">Iron Monolith</a></h3>
+                  <p>Enumerated a band's Monsta FTP file server using leaked lyrics and track metadata, then cracked a layered parity-bit cipher hidden inside the album liner notes.</p>
+                  <ul class="tags"><li>Monsta FTP</li><li>Parity-Bit Cipher</li><li>solve.py</li></ul>
+                  <div class="writeup-card-actions">
+                    <a class="btn btn--primary btn--sm" href="writeups/index.html?event=starquest&amp;post=iron-monolith">Read write-up →</a>
+                    <a class="btn btn--secondary btn--sm" href="writeups/index.html?event=starquest&amp;post=iron-monolith&amp;view=raw">Raw .md</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </article>
+
           <article class="writeup-folder" id="raijin-writeups">
             <button type="button" class="folder-toggle" id="folder-raijin-btn" aria-expanded="false" aria-controls="folder-raijin">
               <svg class="folder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.6 0 1.2.25 1.6.7L12 6h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Z"/></svg>
@@ -860,6 +1162,7 @@ $ binwalk -e evidence.png &amp;&amp; exiftool -a -u evidence.png
       <section id="notes" aria-labelledby="heading-notes">
         <h2 class="section-heading" id="heading-notes">Notes &amp; Updates</h2>
         <ul class="notes">
+          <li><a href="#starquest-writeups"><span class="note-date">Dec 2026</span><span class="note-title">Placed 190th (3,700 pts, 19 solves) at ASEAN StarQuest CTF 2026 <span class="arrow" aria-hidden="true">↗</span></span><span class="note-tag">ctf</span></a></li>
           <li><a href="https://roadmap.sh/u/6894cb74614598977ef1996c?roadmapId=cyber-security" target="_blank" rel="noopener"><span class="note-date">Dec 2026</span><span class="note-title">Reached 69% (209/301) on the roadmap.sh Cyber Security path <span class="arrow" aria-hidden="true">↗</span></span><span class="note-tag">roadmap</span></a></li>
           <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7535661654920003584/" target="_blank" rel="noopener"><span class="note-date">Dec 2026</span><span class="note-title">Ranked #51 of 250 teams at Raijin CTF 2026, playing solo <span class="arrow" aria-hidden="true">↗</span></span><span class="note-tag">ctf</span></a></li>
           <li><a href="posts/hello-world.html"><span class="note-date">Nov 2026</span><span class="note-title">Hello, world: why I started this site <span class="arrow" aria-hidden="true">↗</span></span><span class="note-tag">update</span></a></li>
