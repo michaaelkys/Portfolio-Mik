@@ -560,15 +560,32 @@ const WRITEUPS = [
 ];
 
 const EVENTS = {
-  starquest: { name: "ASEAN StarQuest CTF 2026", path: "~/writeups/starquest-ctf-2026/" },
-  raijin: { name: "Raijin CTF 2026", path: "~/writeups/raijin-ctf-2026/" },
-  unit7000: { name: "UNIT7000 CTF", path: "~/writeups/unit7000-ctf/" }
+  starquest: { name: "ASEAN StarQuest CTF 2026", short: "StarQuest 2026", path: "~/writeups/starquest-ctf-2026/" },
+  raijin: { name: "Raijin CTF 2026", short: "Raijin 2026", path: "~/writeups/raijin-ctf-2026/" },
+  unit7000: { name: "UNIT7000 CTF", short: "UNIT7000", path: "~/writeups/unit7000-ctf/" }
 };
-const EVENT_PARAM = new URLSearchParams(window.location.search).get("event");
-let currentEvent = EVENTS[EVENT_PARAM] ? EVENT_PARAM : "raijin";
+const EVENT_ORDER = ["starquest", "raijin", "unit7000"];
+
+function resolveStateFromParams(params) {
+  const slugParam = params.get("post");
+  const eventParam = params.get("event");
+  const viewParam = params.get("view") === "raw" ? "raw" : "rendered";
+  const matched = slugParam ? WRITEUPS.find((w) => w.slug === slugParam) : null;
+  const event = matched
+    ? matched.event
+    : EVENTS[eventParam]
+      ? eventParam
+      : "starquest";
+  const list = WRITEUPS.filter((w) => w.event === event);
+  const slug = matched ? matched.slug : list[0].slug;
+  return { event, slug, view: viewParam };
+}
+
+let currentEvent = "starquest";
 const inEvent = () => WRITEUPS.filter((w) => w.event === currentEvent);
 
 const toastEl = document.getElementById("status-toast");
+const eventTabsEl = document.getElementById("event-tabs");
 const pillsEl = document.getElementById("writeup-pills");
 const activeMdPathEl = document.getElementById("active-md-path");
 const renderedEl = document.getElementById("md-rendered");
@@ -604,6 +621,7 @@ let currentRawMd = "";
 let currentAssetCode = "";
 let currentMode = "rendered";
 let loadSeq = 0;
+let assetSeq = 0;
 let toastTimer = null;
 let lastFocus = null;
 
@@ -630,6 +648,20 @@ function resolveAssetPath(baseDir, relPath) {
   return baseDir + clean;
 }
 
+function codeKickerForFile(filename) {
+  const ext = (filename.split(".").pop() || "").toLowerCase();
+  const labels = {
+    py: "Python Solver Script",
+    js: "JavaScript Solver",
+    java: "Java Source File",
+    sh: "Shell Script",
+    c: "C Source File",
+    cpp: "C++ Source File",
+    json: "JSON Asset"
+  };
+  return labels[ext] || "Challenge Asset";
+}
+
 function setMode(mode) {
   currentMode = mode === "raw" ? "raw" : "rendered";
   const isRaw = currentMode === "raw";
@@ -637,6 +669,10 @@ function setMode(mode) {
   modeRawBtn.setAttribute("aria-selected", String(isRaw));
   renderedEl.hidden = isRaw;
   rawWrapEl.hidden = !isRaw;
+}
+
+function unescapeMd(str) {
+  return str.replace(/\\([\\`*_{}\[\]()#+\-.!|])/g, "$1");
 }
 
 // =========================================================
@@ -650,7 +686,7 @@ function appendInline(parent, text, baseDir) {
 
   while ((match = pattern.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      parent.appendChild(document.createTextNode(unescapeMd(text.slice(lastIndex, match.index))));
     }
     const token = match[0];
 
@@ -674,10 +710,11 @@ function appendInline(parent, text, baseDir) {
         const resolved = resolveAssetPath(baseDir, href);
         a.href = resolved;
 
-        if (/\.py$/i.test(href) && !/^https?:/i.test(href)) {
+        if (/\.(py|js|java|c|cpp|h|sh|txt|json)$/i.test(href) && !/^https?:/i.test(href)) {
+          const fname = href.split("/").pop();
           a.addEventListener("click", (e) => {
             e.preventDefault();
-            openCodeAsset(resolved, href.split("/").pop(), "Python Solver Script");
+            openCodeAsset(resolved, fname, codeKickerForFile(fname));
           });
         } else if (/^https?:/i.test(href)) {
           a.target = "_blank";
@@ -700,7 +737,7 @@ function appendInline(parent, text, baseDir) {
   }
 
   if (lastIndex < text.length) {
-    parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+    parent.appendChild(document.createTextNode(unescapeMd(text.slice(lastIndex))));
   }
 }
 
@@ -762,16 +799,174 @@ function buildCodeBlock(lang, codeText) {
 }
 
 function splitTableRow(line) {
-  return line
-    .trim()
-    .replace(/^\|/, "")
-    .replace(/\|$/, "")
-    .split("|")
-    .map((c) => c.trim());
+  let s = line.trim();
+  if (s.startsWith("|")) s = s.slice(1);
+  if (s.endsWith("|") && !s.endsWith("\\|")) s = s.slice(0, -1);
+
+  const cells = [];
+  let cur = "";
+  let inCode = false;
+  for (let idx = 0; idx < s.length; idx++) {
+    const ch = s[idx];
+    if (ch === "\\" && idx + 1 < s.length && s[idx + 1] === "|") {
+      cur += "|";
+      idx += 1;
+    } else if (ch === "`") {
+      inCode = !inCode;
+      cur += ch;
+    } else if (ch === "|" && !inCode) {
+      cells.push(cur.trim());
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  cells.push(cur.trim());
+  return cells;
 }
 
 function isTableSeparator(line) {
   return /^\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?$/.test(line.trim());
+}
+
+function buildTable(lines, startIndex, baseDir) {
+  const headers = splitTableRow(lines[startIndex]);
+  let i = startIndex + 2;
+  const rows = [];
+  while (i < lines.length && lines[i].trim().includes("|") && lines[i].trim() !== "") {
+    rows.push(splitTableRow(lines[i]));
+    i += 1;
+  }
+
+  const wrap = document.createElement("div");
+  wrap.className = "md-table-wrap";
+  const table = document.createElement("table");
+  table.className = "md-table";
+
+  const thead = document.createElement("thead");
+  const htr = document.createElement("tr");
+  headers.forEach((h) => {
+    const th = document.createElement("th");
+    appendInline(th, h, baseDir);
+    htr.appendChild(th);
+  });
+  thead.appendChild(htr);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  rows.forEach((r) => {
+    const tr = document.createElement("tr");
+    r.forEach((cell) => {
+      const td = document.createElement("td");
+      appendInline(td, cell, baseDir);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  wrap.appendChild(table);
+  return { node: wrap, nextIndex: i };
+}
+
+function leadingSpaces(line) {
+  const m = line.match(/^ */);
+  return m ? m[0].length : 0;
+}
+
+function consumeListItemChildren(lines, i, li, baseDir, baseIndent) {
+  const minChildIndent = baseIndent + 2;
+  while (i < lines.length) {
+    // Peek past blank lines to check if indented children follow
+    let peek = i;
+    while (peek < lines.length && lines[peek].trim() === "") peek += 1;
+    if (peek >= lines.length) break;
+
+    const nextLine = lines[peek];
+    const nextTrim = nextLine.trim();
+    const nextIndent = leadingSpaces(nextLine);
+    if (nextIndent < minChildIndent) break;
+
+    i = peek;
+
+    // Indented fenced code block
+    const fence = nextTrim.match(/^```([\w-]*)\s*$/);
+    if (fence) {
+      const lang = fence[1] || "text";
+      const buf = [];
+      const stripRe = new RegExp("^ {1," + nextIndent + "}");
+      i += 1;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) {
+        buf.push(lines[i].replace(stripRe, ""));
+        i += 1;
+      }
+      i += 1;
+      li.appendChild(buildCodeBlock(lang, buf.join("\n")));
+      continue;
+    }
+
+    // Indented pipe table
+    if (nextTrim.includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+      const tbl = buildTable(lines, i, baseDir);
+      li.appendChild(tbl.node);
+      i = tbl.nextIndex;
+      continue;
+    }
+
+    // Nested unordered list
+    if (/^[-*]\s+/.test(nextTrim)) {
+      const subUl = document.createElement("ul");
+      const subIndent = nextIndent;
+      while (i < lines.length) {
+        if (lines[i].trim() === "") {
+          let p2 = i;
+          while (p2 < lines.length && lines[p2].trim() === "") p2 += 1;
+          if (p2 < lines.length && leadingSpaces(lines[p2]) === subIndent && /^[-*]\s+/.test(lines[p2].trim())) {
+            i = p2;
+          } else {
+            break;
+          }
+        }
+        if (leadingSpaces(lines[i]) < subIndent || !/^[-*]\s+/.test(lines[i].trim())) break;
+        const subLi = document.createElement("li");
+        let subText = lines[i].trim().replace(/^[-*]\s+/, "");
+        i += 1;
+        while (
+          i < lines.length &&
+          lines[i].trim() !== "" &&
+          leadingSpaces(lines[i]) > subIndent &&
+          !/^[-*]\s+/.test(lines[i].trim()) &&
+          !/^\d+\.\s+/.test(lines[i].trim()) &&
+          !/^(#{1,4}|```|---|\>)/.test(lines[i].trim())
+        ) {
+          subText += " " + lines[i].trim();
+          i += 1;
+        }
+        appendInline(subLi, subText, baseDir);
+        i = consumeListItemChildren(lines, i, subLi, baseDir, subIndent);
+        subUl.appendChild(subLi);
+      }
+      li.appendChild(subUl);
+      continue;
+    }
+
+    // Indented continuation paragraph inside list item
+    const pLines = [nextTrim];
+    i += 1;
+    while (
+      i < lines.length &&
+      lines[i].trim() !== "" &&
+      leadingSpaces(lines[i]) >= minChildIndent &&
+      !/^([-*]\s|\d+\.\s|```|---$|>)/.test(lines[i].trim()) &&
+      !(lines[i].includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
+    ) {
+      pLines.push(lines[i].trim());
+      i += 1;
+    }
+    const p = document.createElement("p");
+    appendInline(p, pLines.join(" "), baseDir);
+    li.appendChild(p);
+  }
+  return i;
 }
 
 function renderMarkdown(md, baseDir) {
@@ -812,10 +1007,10 @@ function renderMarkdown(md, baseDir) {
       continue;
     }
 
-    // Headings (# .. ####)
-    const heading = trimmed.match(/^(#{1,4})\s+(.+)$/);
+    // Headings (# .. ###### -> h1..h4)
+    const heading = trimmed.match(/^(#{1,6})\s+(.+)$/);
     if (heading) {
-      const level = heading[1].length;
+      const level = Math.min(4, heading[1].length);
       const el = document.createElement("h" + level);
       appendInline(el, heading[2], baseDir);
       frag.appendChild(el);
@@ -850,48 +1045,28 @@ function renderMarkdown(md, baseDir) {
 
     // Pipe table
     if (trimmed.includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
-      const headers = splitTableRow(lines[i]);
-      i += 2;
-      const rows = [];
-      while (i < lines.length && lines[i].trim().includes("|") && lines[i].trim() !== "") {
-        rows.push(splitTableRow(lines[i]));
-        i += 1;
-      }
-      const wrap = document.createElement("div");
-      wrap.className = "md-table-wrap";
-      const table = document.createElement("table");
-      table.className = "md-table";
-
-      const thead = document.createElement("thead");
-      const htr = document.createElement("tr");
-      headers.forEach((h) => {
-        const th = document.createElement("th");
-        appendInline(th, h, baseDir);
-        htr.appendChild(th);
-      });
-      thead.appendChild(htr);
-      table.appendChild(thead);
-
-      const tbody = document.createElement("tbody");
-      rows.forEach((r) => {
-        const tr = document.createElement("tr");
-        r.forEach((cell) => {
-          const td = document.createElement("td");
-          appendInline(td, cell, baseDir);
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-      });
-      table.appendChild(tbody);
-      wrap.appendChild(table);
-      frag.appendChild(wrap);
+      const tbl = buildTable(lines, i, baseDir);
+      frag.appendChild(tbl.node);
+      i = tbl.nextIndex;
       continue;
     }
 
-    // Unordered list
+    // Unordered list (supports nested sub-bullets, indented code blocks, tables & continuations)
     if (/^[-*]\s+/.test(trimmed)) {
       const ul = document.createElement("ul");
-      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+      const baseIndent = leadingSpaces(line);
+      while (i < lines.length) {
+        if (lines[i].trim() === "") {
+          let peek = i;
+          while (peek < lines.length && lines[peek].trim() === "") peek += 1;
+          if (peek < lines.length && leadingSpaces(lines[peek]) === baseIndent && /^[-*]\s+/.test(lines[peek].trim())) {
+            i = peek;
+          } else {
+            break;
+          }
+        }
+        if (leadingSpaces(lines[i]) !== baseIndent || !/^[-*]\s+/.test(lines[i].trim())) break;
+
         const li = document.createElement("li");
         let itemText = lines[i].trim().replace(/^[-*]\s+/, "");
         i += 1;
@@ -900,22 +1075,38 @@ function renderMarkdown(md, baseDir) {
           lines[i].trim() !== "" &&
           !/^[-*]\s+/.test(lines[i].trim()) &&
           !/^\d+\.\s+/.test(lines[i].trim()) &&
-          !/^(#{1,4}|```|---|\>)/.test(lines[i].trim())
+          !/^(#{1,6}\s|```|---$|>)/.test(lines[i].trim()) &&
+          !(lines[i].includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
         ) {
           itemText += " " + lines[i].trim();
           i += 1;
         }
-        appendInline(li, itemText, baseDir);
+        const p = document.createElement("p");
+        appendInline(p, itemText, baseDir);
+        li.appendChild(p);
+        i = consumeListItemChildren(lines, i, li, baseDir, baseIndent);
         ul.appendChild(li);
       }
       frag.appendChild(ul);
       continue;
     }
 
-    // Ordered list (handles indented fenced code blocks inside steps cleanly)
+    // Ordered list (supports nested sub-bullets, indented code blocks, indented tables & continuations)
     if (/^\d+\.\s+/.test(trimmed)) {
       const ol = document.createElement("ol");
-      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+      const baseIndent = leadingSpaces(line);
+      while (i < lines.length) {
+        if (lines[i].trim() === "") {
+          let peek = i;
+          while (peek < lines.length && lines[peek].trim() === "") peek += 1;
+          if (peek < lines.length && leadingSpaces(lines[peek]) === baseIndent && /^\d+\.\s+/.test(lines[peek].trim())) {
+            i = peek;
+          } else {
+            break;
+          }
+        }
+        if (leadingSpaces(lines[i]) !== baseIndent || !/^\d+\.\s+/.test(lines[i].trim())) break;
+
         const li = document.createElement("li");
         const stepP = document.createElement("p");
         let itemText = lines[i].trim().replace(/^\d+\.\s+/, "");
@@ -923,36 +1114,17 @@ function renderMarkdown(md, baseDir) {
         while (
           i < lines.length &&
           lines[i].trim() !== "" &&
+          !/^[-*]\s+/.test(lines[i].trim()) &&
           !/^\d+\.\s+/.test(lines[i].trim()) &&
-          !/^```/.test(lines[i].trim()) &&
-          !/^(#{1,4}|---|\>)/.test(lines[i].trim())
+          !/^(#{1,6}\s|```|---$|>)/.test(lines[i].trim()) &&
+          !(lines[i].includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
         ) {
           itemText += " " + lines[i].trim();
           i += 1;
         }
         appendInline(stepP, itemText, baseDir);
         li.appendChild(stepP);
-
-        // Attach any immediate indented fenced block to this list item
-        while (i < lines.length && /^\s+```/.test(lines[i])) {
-          const innerFence = lines[i].trim().match(/^```([\w-]*)\s*$/);
-          const lang = (innerFence && innerFence[1]) || "text";
-          const buf = [];
-          i += 1;
-          while (i < lines.length && !lines[i].trim().startsWith("```")) {
-            buf.push(lines[i].replace(/^ {1,4}/, ""));
-            i += 1;
-          }
-          i += 1;
-          li.appendChild(buildCodeBlock(lang, buf.join("\n")));
-          if (i < lines.length && lines[i].trim() !== "" && /^\s{2,}/.test(lines[i]) && !/^\d+\.\s+/.test(lines[i].trim())) {
-            const note = document.createElement("p");
-            appendInline(note, lines[i].trim(), baseDir);
-            li.appendChild(note);
-            i += 1;
-          }
-        }
-
+        i = consumeListItemChildren(lines, i, li, baseDir, baseIndent);
         ol.appendChild(li);
       }
       frag.appendChild(ol);
@@ -965,7 +1137,7 @@ function renderMarkdown(md, baseDir) {
     while (
       i < lines.length &&
       lines[i].trim() !== "" &&
-      !/^(#{1,4}\s|```|---$|>|[-*]\s|\d+\.\s|!\[)/.test(lines[i].trim()) &&
+      !/^(#{1,6}\s|```|---$|>|[-*]\s|\d+\.\s|!\[)/.test(lines[i].trim()) &&
       !(lines[i].includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
     ) {
       pLines.push(lines[i].trim());
@@ -983,9 +1155,10 @@ function renderMarkdown(md, baseDir) {
 // Asset Code Modal & Image Zoom Lightbox
 // =========================================================
 async function openCodeAsset(url, filename, kicker) {
+  const seq = ++assetSeq;
   lastFocus = document.activeElement;
   assetModalTitle.textContent = filename;
-  assetModalKicker.textContent = kicker || "Challenge Asset";
+  assetModalKicker.textContent = kicker || codeKickerForFile(filename);
   assetRawLink.href = url;
   assetCodeContent.textContent = "Loading " + filename + "...";
   currentAssetCode = "";
@@ -999,9 +1172,12 @@ async function openCodeAsset(url, filename, kicker) {
   try {
     const res = await fetch(url);
     if (!res.ok) throw new Error("HTTP " + res.status);
-    currentAssetCode = await res.text();
+    const text = await res.text();
+    if (seq !== assetSeq) return;
+    currentAssetCode = text;
     assetCodeContent.textContent = currentAssetCode;
   } catch (err) {
+    if (seq !== assetSeq) return;
     assetCodeContent.textContent = "Could not load " + filename + " (" + err.message + ").";
   }
 }
@@ -1038,9 +1214,63 @@ function closeImageLightbox() {
   if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
 }
 
+function trapModalFocus(modalEl, e) {
+  if (!modalEl.classList.contains("open") || e.key !== "Tab") return;
+  const focusables = [...modalEl.querySelectorAll("button, a[href]")].filter(
+    (el) => !el.hidden && el.offsetParent !== null && !el.disabled
+  );
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 // =========================================================
-// Navigation & Loader
+// Navigation, Event Switcher & Loader
 // =========================================================
+function buildEventTabs() {
+  if (!eventTabsEl) return;
+  eventTabsEl.textContent = "";
+  EVENT_ORDER.forEach((evKey) => {
+    const count = WRITEUPS.filter((w) => w.event === evKey).length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "reader-event-tab";
+    btn.setAttribute("role", "tab");
+    btn.dataset.event = evKey;
+    btn.textContent = EVENTS[evKey].short + " (" + count + ")";
+    btn.addEventListener("click", () => {
+      if (currentEvent === evKey) return;
+      currentEvent = evKey;
+      syncEventUI();
+      loadWriteup(inEvent()[0].slug, true);
+    });
+    eventTabsEl.appendChild(btn);
+  });
+}
+
+function syncEventUI() {
+  const evInfo = EVENTS[currentEvent];
+  const evLbl = document.getElementById("event-lbl");
+  const evPill = document.getElementById("event-pill");
+  const evBack = document.getElementById("back-link");
+  if (evLbl) evLbl.textContent = evInfo.name + " \u00b7 " + inEvent().length + " Write-ups";
+  if (evPill) evPill.textContent = evInfo.name;
+  if (evBack) evBack.href = "../index.html#" + currentEvent + "-writeups";
+  if (eventTabsEl) {
+    eventTabsEl.querySelectorAll(".reader-event-tab").forEach((btn) => {
+      btn.setAttribute("aria-selected", String(btn.dataset.event === currentEvent));
+    });
+  }
+  buildPills();
+}
+
 function buildPills() {
   pillsEl.textContent = "";
   inEvent().forEach((w) => {
@@ -1139,6 +1369,11 @@ function updatePager(index) {
 
 async function loadWriteup(slug, pushHistory) {
   const seq = ++loadSeq;
+  const globalMatch = WRITEUPS.find((item) => item.slug === slug);
+  if (globalMatch && globalMatch.event !== currentEvent) {
+    currentEvent = globalMatch.event;
+    syncEventUI();
+  }
   const list = inEvent();
   const idx = Math.max(0, list.findIndex((w) => w.slug === slug));
   const w = list[idx];
@@ -1148,7 +1383,9 @@ async function loadWriteup(slug, pushHistory) {
     const url = new URL(window.location.href);
     url.searchParams.set("event", w.event);
     url.searchParams.set("post", w.slug);
-    history.pushState({ slug: w.slug }, "", url.toString());
+    if (currentMode === "raw") url.searchParams.set("view", "raw");
+    else url.searchParams.delete("view");
+    history.pushState({ event: w.event, slug: w.slug }, "", url.toString());
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1213,24 +1450,26 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeCodeAsset();
     closeImageLightbox();
+    return;
   }
+  trapModalFocus(assetModal, e);
+  trapModalFocus(mdLightbox, e);
 });
 
 window.addEventListener("popstate", () => {
-  const params = new URLSearchParams(window.location.search);
-  loadWriteup(params.get("post") || inEvent()[0].slug, false);
+  const next = resolveStateFromParams(new URLSearchParams(window.location.search));
+  setMode(next.view);
+  if (next.event !== currentEvent) {
+    currentEvent = next.event;
+    syncEventUI();
+  }
+  loadWriteup(next.slug, false);
 });
 
 // Initialize
-const evInfo = EVENTS[currentEvent];
-const evLbl = document.getElementById("event-lbl");
-const evPill = document.getElementById("event-pill");
-const evBack = document.getElementById("back-link");
-if (evLbl) evLbl.textContent = evInfo.name + " \u00b7 " + inEvent().length + " Write-ups";
-if (evPill) evPill.textContent = evInfo.name;
-if (evBack) evBack.href = "../index.html#" + currentEvent + "-writeups";
-buildPills();
-const initialParams = new URLSearchParams(window.location.search);
-if (initialParams.get("view") === "raw") setMode("raw");
-else setMode("rendered");
-loadWriteup(initialParams.get("post") || inEvent()[0].slug, false);
+const initState = resolveStateFromParams(new URLSearchParams(window.location.search));
+currentEvent = initState.event;
+buildEventTabs();
+syncEventUI();
+setMode(initState.view);
+loadWriteup(initState.slug, false);

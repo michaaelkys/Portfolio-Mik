@@ -53,7 +53,10 @@ Given: one photo (`jolobee.jpg`) of a roadside fried-chicken stall.
 2. Searched `white rickshaw OR tricycle dealer "Zamboanga del Norte"` → **28 ARC Trading**, a motorcycle **and three-wheeler** dealer (sells the white TVS King auto-rickshaw), advertising "unit for sale + mobile number" along ZDN national highways.
 3. 28 ARC has a branch in nearly every ZDN town, each with its own number, so the flag depends on the **stall's town**. Cross-referenced JoLo towns against 28 ARC towns; only two overlap:
 
-   | Town | 28 ARC branch | Number |---|---|---| **Liloy** (P3 Fatima, National Highway, "besides PlayStation") | 28 ARC Trading Liloy | **09461090951** | Dapitan (Bagting) | 28 ARC Trading Dapitan | 09633335559 |
+   | Town | 28 ARC branch | Number |
+   |---|---|---|
+   | **Liloy** (P3 Fatima, National Highway, "besides PlayStation") | 28 ARC Trading Liloy | **09461090951** |
+   | Dapitan (Bagting) | 28 ARC Trading Dapitan | 09633335559 |
 
 4. The photo is an unmistakably **rural national-highway** scene (roadside coconut palms, open cement road, tin-roof tire shop), which fits rural **Liloy**, not the urban Dapitan city centre. Chose Liloy → confirmed correct.
 

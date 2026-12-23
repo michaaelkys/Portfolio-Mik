@@ -34,7 +34,7 @@
       ]
     },
     {
-      "source": "/writeups/(.*)\\.(md|py)",
+      "source": "/writeups/(starquest-ctf-2026|raijin-ctf-2026|unit7000-ctf)/(.*)\\.(md|py|js|java)",
       "headers": [
         {
           "key": "Content-Type",

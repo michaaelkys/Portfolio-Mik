@@ -53,11 +53,23 @@ Each crop isolates a different kind of clue, so I mapped each to its exact Scryf
 ### Investigation
 1. Decoded the text-clue crops directly on Scryfall:
 
-   | # | Crop clue | Card | Set / # | Letter |---|---|---|---|---| 01 | flavor `"You." -Sorin Markov` | Indicate | MB2 #501 | i | 03 | `Draw a card.` + Captain Storm flavor | Opt | TDC #158 | o | 04 | collector `108/261 M, DMR, R. Swanland` | Vampiric Tutor | DMR #108 | v | 05 | `Creature - Elf Druid`, `{T}: Add {G}` | Elvish Mystic | N/A | e | 06 | `Counter target spell.`, U 0114, Z. Stella | Counterspell | DSC #114 | c | 09 | Doctor Doom, `Add {B}{B}{B}` | Dark Ritual | MSC #793 | d |
+   | # | Crop clue | Card | Set / # | Letter |
+   |---|---|---|---|---|
+   | 01 | flavor `"You." -Sorin Markov` | Indicate | MB2 #501 | i |
+   | 03 | `Draw a card.` + Captain Storm flavor | Opt | TDC #158 | o |
+   | 04 | collector `108/261 M, DMR, R. Swanland` | Vampiric Tutor | DMR #108 | v |
+   | 05 | `Creature - Elf Druid`, `{T}: Add {G}` | Elvish Mystic | N/A | e |
+   | 06 | `Counter target spell.`, U 0114, Z. Stella | Counterspell | DSC #114 | c |
+   | 09 | Doctor Doom, `Add {B}{B}{B}` | Dark Ritual | MSC #793 | d |
 
 2. The art-only crops needed reverse image search (Google Lens), then Scryfall confirm, and each was a UB reprint whose art lies:
 
-   | # | What the art shows | Card | Letter |---|---|---|---| 02 | Thor raising Mjölnir | Lightning Bolt (MSC #806) | l | 07 | "VOYAGER" starship hull + handprint | Arcane Signet (TRC #485) | a | 08 | away team on a ridge over a settlement | (Star Trek green card) | r | 10 | Picard in a vineyard | Swords to Plowshares (TRC #429) | s |
+   | # | What the art shows | Card | Letter |
+   |---|---|---|---|
+   | 02 | Thor raising Mjölnir | Lightning Bolt (MSC #806) | l |
+   | 07 | "VOYAGER" starship hull + handprint | Arcane Signet (TRC #485) | a |
+   | 08 | away team on a ridge over a settlement | (Star Trek green card) | r |
+   | 10 | Picard in a vineyard | Swords to Plowshares (TRC #429) | s |
 
 3. First letters in order → `i l o v e c a r d s` → **`ilovecards`** → wrapped lowercase.
 

@@ -59,7 +59,10 @@ The client **sends its own role** in a header, hardcoded to `"sailor"`. That's a
 
 2. `x-dispatch-role: captain` returned the `sealedOrders` field containing the flag.
 
-| x-dispatch-role | Result |---|---| sailor (default) | sailings only, no sealed orders | **captain** | **sealedOrders present → flag** |
+| x-dispatch-role | Result |
+|---|---|
+| sailor (default) | sailings only, no sealed orders |
+| **captain** | **sealedOrders present → flag** |
 
 ---
 

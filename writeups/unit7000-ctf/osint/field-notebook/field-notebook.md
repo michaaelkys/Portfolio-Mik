@@ -31,7 +31,14 @@ I was handed one page from a field agent's notebook: six lines, no labels. Each 
 ### Reconnaissance
 Each line is a **different** coordinate format. I identified them by shape before decoding anything:
 
-| # | String | Format | Tell |---|---|---|---| 1 | `51P YN 18972 43423` | MGRS | zone + 2-letter 100km square + easting/northing | 2 | `w9zjhb4sy` | Geohash | short lowercase base32 string, no spaces | 3 | `PK13op20LS` | Maidenhead locator | letters-digits-letters-digits grid pattern | 4 | `51P 303588 1613490` | UTM | zone + 6-digit easting + 7-digit northing | 5 | `6QR7456C+WQ` | Open Location Code | the `+` is the Plus Code separator | 6 | `$GPGGA,...` | NMEA 0183 | `$GPGGA` GPS fix sentence |
+| # | String | Format | Tell |
+|---|---|---|---|
+| 1 | `51P YN 18972 43423` | MGRS | zone + 2-letter 100km square + easting/northing |
+| 2 | `w9zjhb4sy` | Geohash | short lowercase base32 string, no spaces |
+| 3 | `PK13op20LS` | Maidenhead locator | letters-digits-letters-digits grid pattern |
+| 4 | `51P 303588 1613490` | UTM | zone + 6-digit easting + 7-digit northing |
+| 5 | `6QR7456C+WQ` | Open Location Code | the `+` is the Plus Code separator |
+| 6 | `$GPGGA,...` | NMEA 0183 | `$GPGGA` GPS fix sentence |
 
 The anomaly that framed the whole solve: `51P` shows up in both #1 and #4, so they're the same UTM zone but two different notations, not the same point.
 
@@ -43,7 +50,14 @@ The anomaly that framed the whole solve: `51P` shows up in both #1 and #4, so th
 2. **The rest I decoded in Python.** I implemented each decoder in pure Python from first principles, with no geo libraries (MGRS/UTM inverse Transverse Mercator, geohash base32, OLC grid, Maidenhead). Script in `field-notebook/solve.py`.
 3. **Decoded coordinates and the LGU each lands in:**
 
-| # | Format | Lat, Lon | LGU | First letter |---|---|---|---|---| 1 | MGRS | 11.2414, 125.0057 | Tacloban City | **T** | 2 | Geohash | 10.7235, 122.5562 | Iloilo City | **I** | 3 | Maidenhead | 13.6281, 123.1872 | Naga City (Cam. Sur) | **N** | 4 | UTM | 14.5875, 121.1768 | Antipolo City | **A** | 5 | Plus Code | 6.1122, 125.1719 | General Santos City | **G** | 6 | NMEA | 14.8314, 120.2835 | Olongapo City | **O** |
+| # | Format | Lat, Lon | LGU | First letter |
+|---|---|---|---|---|
+| 1 | MGRS | 11.2414, 125.0057 | Tacloban City | **T** |
+| 2 | Geohash | 10.7235, 122.5562 | Iloilo City | **I** |
+| 3 | Maidenhead | 13.6281, 123.1872 | Naga City (Cam. Sur) | **N** |
+| 4 | UTM | 14.5875, 121.1768 | Antipolo City | **A** |
+| 5 | Plus Code | 6.1122, 125.1719 | General Santos City | **G** |
+| 6 | NMEA | 14.8314, 120.2835 | Olongapo City | **O** |
 
 4. **Verification:** every point lands essentially on a city centre, which is also the check that my hand-written MGRS and Maidenhead decoders are correct.
 5. **Read the acrostic**, lines 1 to 6: **T-I-N-A-G-O**. *Tinago* is Filipino for "hidden", which is exactly "a word for something hidden", so the city list confirms itself.

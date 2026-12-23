@@ -43,7 +43,11 @@ c93500ef6a14ee7624f76702ef5d1dfd6e17c3314eab304af8351af83506
 
 1. **Recover the key from the known prefix.** I XORed the first 3 ciphertext bytes with `U7{`.
 
-   | i | C[i] | P[i] | K[i] = C ⊕ P |---|---|---|---| 0 | `c9` | `U` (`55`) | `9c` | 1 | `35` | `7` (`37`) | `02` | 2 | `00` | `{` (`7b`) | `7b` |
+   | i | C[i] | P[i] | K[i] = C ⊕ P |
+   |---|---|---|---|
+   | 0 | `c9` | `U` (`55`) | `9c` |
+   | 1 | `35` | `7` (`37`) | `02` |
+   | 2 | `00` | `{` (`7b`) | `7b` |
 
    In CyberChef:
 

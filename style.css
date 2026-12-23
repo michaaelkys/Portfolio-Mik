@@ -2606,6 +2606,39 @@ img {
   gap: 12px;
 }
 
+.reader-event-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reader-event-tab {
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #120c0e;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.reader-event-tab:hover {
+  border-color: var(--accent);
+  color: var(--heading);
+}
+
+.reader-event-tab[aria-selected="true"] {
+  background: var(--btn-fill);
+  border-color: var(--btn-fill);
+  color: #ffffff;
+}
+
 .reader-switcher-head {
   display: flex;
   flex-wrap: wrap;
@@ -2862,6 +2895,19 @@ img {
 
 .md-article li > p {
   margin-bottom: 10px;
+}
+
+.md-article li > p:last-child {
+  margin-bottom: 0;
+}
+
+.md-article ul ul,
+.md-article ol ul {
+  margin: 8px 0 10px 20px;
+}
+
+.md-article li .md-table-wrap {
+  margin: 12px 0 16px;
 }
 
 .md-article li::marker {

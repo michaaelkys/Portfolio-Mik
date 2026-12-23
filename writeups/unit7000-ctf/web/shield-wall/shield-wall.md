@@ -49,7 +49,11 @@ I can't forge a valid signature (secret hidden), so the only way in is a **verif
 
 I forged the payload to `{"user":"commander","role":"commander"}` and probed how the server handles the signature across three variants (see `shield-wall/solve.py`):
 
-| Cookie sent | Result |---|---| forged payload **+ reused (now-wrong) signature** | `401 {"error":"Sign in first."}` | forged payload **+ empty signature** (`payload.`) | `200 {"vault":"U7{...}"}` | forged payload **+ no signature** (`payload`) | `200 {"vault":"U7{...}"}` |
+| Cookie sent | Result |
+|---|---|
+| forged payload **+ reused (now-wrong) signature** | `401 {"error":"Sign in first."}` |
+| forged payload **+ empty signature** (`payload.`) | `200 {"vault":"U7{...}"}` |
+| forged payload **+ no signature** (`payload`) | `200 {"vault":"U7{...}"}` |
 
 The server rejects a *wrong* signature (401) but **skips verification entirely when the signature is empty/absent** ("verify only if present"). Sending a `commander` payload with no signature opened the vault.
 
